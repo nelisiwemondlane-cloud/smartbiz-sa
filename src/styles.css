@@ -159,9 +159,3 @@
 @utility bg-hero {
   background-image: var(--gradient-hero);
 }
-@utility shadow-nav {
-  box-shadow: var(--shadow-nav);
-}
-@utility shadow-card {
-  box-shadow: var(--shadow-card);
-}
