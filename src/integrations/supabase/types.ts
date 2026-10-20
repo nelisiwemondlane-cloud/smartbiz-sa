@@ -14,6 +14,166 @@ export type Database = {
   }
   public: {
     Tables: {
+      business_profiles: {
+        Row: {
+          address: string
+          email: string
+          phone: string
+          trading_name: string
+          updated_at: string
+          user_id: string
+          vat_number: string
+        }
+        Insert: {
+          address?: string
+          email?: string
+          phone?: string
+          trading_name?: string
+          updated_at?: string
+          user_id?: string
+          vat_number?: string
+        }
+        Update: {
+          address?: string
+          email?: string
+          phone?: string
+          trading_name?: string
+          updated_at?: string
+          user_id?: string
+          vat_number?: string
+        }
+        Relationships: []
+      }
+      inventory_items: {
+        Row: {
+          cost_price: number
+          created_at: string
+          id: string
+          product_name: string
+          quantity: number
+          selling_price: number
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          cost_price?: number
+          created_at?: string
+          id?: string
+          product_name: string
+          quantity?: number
+          selling_price?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Update: {
+          cost_price?: number
+          created_at?: string
+          id?: string
+          product_name?: string
+          quantity?: number
+          selling_price?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      invoice_items: {
+        Row: {
+          created_at: string
+          description: string
+          id: string
+          invoice_id: string
+          position: number
+          quantity: number
+          unit_price: number
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          description?: string
+          id?: string
+          invoice_id: string
+          position?: number
+          quantity?: number
+          unit_price?: number
+          user_id?: string
+        }
+        Update: {
+          created_at?: string
+          description?: string
+          id?: string
+          invoice_id?: string
+          position?: number
+          quantity?: number
+          unit_price?: number
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "invoice_items_invoice_id_fkey"
+            columns: ["invoice_id"]
+            isOneToOne: false
+            referencedRelation: "invoices"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      invoices: {
+        Row: {
+          client_contact: string
+          client_name: string
+          created_at: string
+          due_on: string | null
+          id: string
+          issued_on: string
+          notes: string
+          number: string
+          share_token: string
+          status: string
+          transaction_id: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          client_contact?: string
+          client_name?: string
+          created_at?: string
+          due_on?: string | null
+          id?: string
+          issued_on?: string
+          notes?: string
+          number: string
+          share_token: string
+          status?: string
+          transaction_id?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Update: {
+          client_contact?: string
+          client_name?: string
+          created_at?: string
+          due_on?: string | null
+          id?: string
+          issued_on?: string
+          notes?: string
+          number?: string
+          share_token?: string
+          status?: string
+          transaction_id?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "invoices_transaction_id_fkey"
+            columns: ["transaction_id"]
+            isOneToOne: false
+            referencedRelation: "transactions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       transactions: {
         Row: {
           amount: number
@@ -52,7 +212,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      get_invoice_by_token: { Args: { p_token: string }; Returns: Json }
     }
     Enums: {
       [_ in never]: never
