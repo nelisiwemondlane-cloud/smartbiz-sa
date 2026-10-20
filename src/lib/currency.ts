@@ -12,7 +12,7 @@ export function formatZAR(value: number): string {
 
 export const VAT_RATE = 0.15;
 
-export type Txn = { kind: "sale" | "expense"; amount: number | string };
+export type Txn = { kind: string; amount: number | string };
 
 export function summarise(rows: Txn[]) {
   let sales = 0;
