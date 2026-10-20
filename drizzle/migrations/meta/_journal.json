@@ -15,6 +15,13 @@
       "when": 1792520779198,
       "tag": "0001_add_category",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1792523993811,
+      "tag": "0002_add_invoices_and_inventory",
+      "breakpoints": true
     }
   ]
 }
