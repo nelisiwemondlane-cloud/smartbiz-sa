@@ -44,7 +44,7 @@ function Transactions() {
   const qc = useQueryClient();
   const [kind, setKind] = useState<Kind>("sale");
   const [amount, setAmount] = useState("");
-  const [category, setCategory] = useState(CATEGORIES.sale[0]);
+  const [category, setCategory] = useState<string>("Sales Revenue");
   const [description, setDescription] = useState("");
   const [date, setDate] = useState<Date>(new Date());
 
@@ -84,7 +84,7 @@ function Transactions() {
 
   function switchKind(k: Kind) {
     setKind(k);
-    setCategory(CATEGORIES[k][0]);
+    setCategory(CATEGORIES[k][0] ?? "Other");
   }
 
   return (
