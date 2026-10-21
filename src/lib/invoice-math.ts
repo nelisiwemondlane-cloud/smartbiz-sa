@@ -41,6 +41,14 @@ export function shareUrl(origin: string, token: string): string {
   return `${origin}/invoice/${token}`;
 }
 
+/** Today's date as yyyy-MM-dd in the user's own timezone. */
+export function todayISO(): string {
+  const d = new Date();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${d.getFullYear()}-${m}-${day}`;
+}
+
 const STATUS_LABEL: Record<string, string> = {
   draft: "Draft",
   sent: "Sent",
