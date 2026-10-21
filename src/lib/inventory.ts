@@ -4,9 +4,9 @@ import { supabase } from "@/integrations/supabase/client";
 export type InventoryRow = {
   id: string;
   product_name: string;
-  quantity: string;
-  cost_price: string;
-  selling_price: string;
+  quantity: number;
+  cost_price: number;
+  selling_price: number;
   created_at: string;
   updated_at: string;
 };

@@ -159,3 +159,18 @@
 @utility bg-hero {
   background-image: var(--gradient-hero);
 }
+
+/* Printed invoice: drop the screen chrome, keep the sheet. */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+  }
+  .print-sheet {
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+  }
+}
