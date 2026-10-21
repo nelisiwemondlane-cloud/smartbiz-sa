@@ -67,12 +67,12 @@ export function buildInvoiceText(input: {
   number: string;
   status: string;
   issuedOn: string;
-  dueOn?: string | null;
+  dueOn?: string | null | undefined;
   clientName: string;
-  businessName?: string;
-  businessPhone?: string;
-  vatNumber?: string;
-  notes?: string;
+  businessName?: string | undefined;
+  businessPhone?: string | undefined;
+  vatNumber?: string | undefined;
+  notes?: string | undefined;
   lines: { description: string; quantity: number | string; unit_price: number | string }[];
   totals: InvoiceTotals;
 }): string {

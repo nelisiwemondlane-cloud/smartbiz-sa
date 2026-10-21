@@ -42,7 +42,7 @@ describe("buildInvoiceText", () => {
     expect(text).toContain("INVOICE INV-0001");
     expect(text).toContain("Billed to: Thandi");
     expect(text).toContain("2 x Vetkoek");
-    expect(text).toMatch(/VAT \(15%\): R 4,50/);
-    expect(text).toMatch(/TOTAL: R 34,50/);
+    expect(text).toMatch(/VAT \(15%\): R\s4,50/);
+    expect(text).toMatch(/TOTAL: R\s34,50/);
   });
 });

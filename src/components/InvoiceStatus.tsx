@@ -12,7 +12,7 @@ export function InvoiceStatusBadge({ status, className }: { status: string; clas
     <span
       className={cn(
         "rounded-full px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide",
-        STYLES[status] ?? STYLES.draft,
+        STYLES[status] ?? STYLES["draft"],
         className,
       )}
     >
