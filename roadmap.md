@@ -1,6 +1,8 @@
 # Roadmap
 
 ## Now
+- [ ] Confirm Calculator and Inventory retain the requested saved-stock flow.
+- [ ] Invoice builder: customer phone, direct WhatsApp sharing, and lightweight PDF download.
 - [x] Database: business details, invoices + line items (+ public share lookup), stock/inventory table
 - [x] Calculator tab: Profit & Pricing — Product Name, Cost Price (R), Profit Margin % → Recommended Selling Price, Expected Profit per unit, "Save to Inventory"
 - [x] Inventory tab: list saved stock (quantity, cost price, selling price), edit quantity, delete item
