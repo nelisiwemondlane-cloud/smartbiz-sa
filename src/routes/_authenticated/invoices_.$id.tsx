@@ -7,6 +7,8 @@ import {
   ArrowLeft,
   CalendarIcon,
   Copy,
+  Download,
+  MessageCircle,
   ExternalLink,
   Link2,
   Plus,
@@ -17,6 +19,7 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { formatZAR } from "@/lib/currency";
 import { buildInvoiceText, invoiceTotals, shareUrl, todayISO } from "@/lib/invoice-math";
+import { createInvoicePdf, deliverInvoicePdf, invoiceWhatsAppUrl } from "@/lib/invoice-export";
 import { businessQuery, invoicesQuery, type InvoiceRow } from "@/lib/invoices";
 import { setInvoiceStatus, type InvoiceStatus } from "@/lib/invoices.functions";
 import { InvoiceStatusBadge } from "@/components/InvoiceStatus";
@@ -113,6 +116,30 @@ function InvoiceEditor({ invoice }: { invoice: InvoiceRow }) {
   );
 
   const totals = invoiceTotals(lines);
+  const invoiceText = buildInvoiceText({
+    number: invoice.number,
+    status: invoice.status,
+    issuedOn: toISO(issued),
+    dueOn: due ? toISO(due) : null,
+    clientName: clientName.trim(),
+    businessName: business?.trading_name,
+    businessPhone: business?.phone,
+    vatNumber: business?.vat_number,
+    notes,
+    lines,
+    totals,
+  });
+  const exportText = clientContact.trim()
+    ? `${invoiceText}\nCustomer phone: ${clientContact.trim()}`
+    : invoiceText;
+  const [pdfRecord, setPdfRecord] = useState<{ text: string; blob: Blob } | null>(null);
+  useEffect(() => {
+    let cancelled = false;
+    createInvoicePdf(exportText).then((blob) => {
+      if (!cancelled) setPdfRecord({ text: exportText, blob });
+    }).catch(() => { if (!cancelled) toast.error("Could not prepare the invoice PDF"); });
+    return () => { cancelled = true; };
+  }, [exportText]);
   const link = shareUrl(typeof window !== "undefined" ? window.location.origin : "", invoice.share_token);
 
   const dirty =
@@ -221,7 +248,7 @@ function InvoiceEditor({ invoice }: { invoice: InvoiceRow }) {
 
       <div className="mt-4 space-y-4 rounded-2xl border border-border bg-card p-4 shadow-card">
         <div className="space-y-1.5">
-          <Label htmlFor="client">Client name</Label>
+          <Label htmlFor="client">Customer name</Label>
           <Input
             id="client"
             placeholder="e.g. Thandi Mokoena"
@@ -231,9 +258,10 @@ function InvoiceEditor({ invoice }: { invoice: InvoiceRow }) {
         </div>
 
         <div className="space-y-1.5">
-          <Label htmlFor="contact">Client contact (phone or email)</Label>
+          <Label htmlFor="contact">Phone number</Label>
           <Input
             id="contact"
+            type="tel"
             placeholder="e.g. 082 123 4567"
             value={clientContact}
             onChange={(e) => setClientContact(e.target.value)}
@@ -431,24 +459,32 @@ function InvoiceEditor({ invoice }: { invoice: InvoiceRow }) {
       <h2 className="mt-6 mb-2 font-display text-sm font-semibold uppercase tracking-wide text-muted-foreground">
         Send to client
       </h2>
+      <div className="mb-2 space-y-2">
+        <Button size="lg" className="w-full" onClick={() => {
+          try {
+            window.open(invoiceWhatsAppUrl(clientContact, exportText), "_blank", "noopener,noreferrer");
+          } catch (error) {
+            toast.error(error instanceof Error ? error.message : "Check the customer phone number");
+          }
+        }}>
+          <MessageCircle /> Share to WhatsApp
+        </Button>
+        <Button size="lg" variant="gold" className="w-full"
+          disabled={!pdfRecord || pdfRecord.text !== exportText}
+          onClick={() => {
+            if (!pdfRecord || pdfRecord.text !== exportText) return;
+            const filename = `${invoice.number.replace(/[^a-zA-Z0-9_-]/g, "-")}.pdf`;
+            void deliverInvoicePdf(pdfRecord.blob, filename).catch(() => toast.error("Could not download the PDF"));
+          }}>
+          <Download /> Download PDF
+        </Button>
+      </div>
       <div className="grid grid-cols-2 gap-2">
         <Button
           variant="outline"
           onClick={() =>
             copy(
-              buildInvoiceText({
-                number: invoice.number,
-                status: invoice.status,
-                issuedOn: toISO(issued),
-                dueOn: due ? toISO(due) : null,
-                clientName: clientName.trim(),
-                businessName: business?.trading_name,
-                businessPhone: business?.phone,
-                vatNumber: business?.vat_number,
-                notes,
-                lines,
-                totals,
-              }),
+              exportText,
               "Invoice text",
             )
           }
