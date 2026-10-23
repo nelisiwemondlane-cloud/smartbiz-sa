@@ -1,6 +1,10 @@
 # Roadmap
 
 ## Now
+- [ ] Secure Free/Pro subscriptions and configurable R90 monthly / R900 yearly prices.
+- [ ] Upgrade page, account subscription details and configured Paystack checkout link.
+- [ ] Pro inventory management, low-stock alerts, PDF gating and advanced reports; preserve all record reads.
+- [ ] Verify subscription rules, existing flows and mobile screens.
 - [x] Confirm Calculator and Inventory retain the requested saved-stock flow.
 - [x] Invoice builder: customer phone, direct WhatsApp sharing, and lightweight PDF download.
 - [x] Database: business details, invoices + line items (+ public share lookup), stock/inventory table
