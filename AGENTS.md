@@ -10,6 +10,7 @@
 <!-- LOVABLE:END -->
 
 ## Rules
+- Generate invoice PDFs from the current invoice data in the browser, prepare the file before the download click, and share through a phone-safe delivery helper so downloads preserve user activation.
 
 - Keep the invoice-to-sale sync in the `setInvoiceStatus` server function, not in the UI, so a paid invoice lands on the Dashboard exactly once and can be undone cleanly.
 - Suggested prices come from profit margin (profit as a share of the selling price), never markup, because that is the figure the owner quotes with.

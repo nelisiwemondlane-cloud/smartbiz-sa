@@ -15,6 +15,8 @@ export const Route = createFileRoute("/_authenticated/dashboard")({
       { name: "description", content: "Your sales, expenses and net profit in Rand." },
       { property: "og:title", content: "Dashboard — SmartBiz SA" },
       { property: "og:description", content: "Your sales, expenses and net profit in Rand." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: Dashboard,
