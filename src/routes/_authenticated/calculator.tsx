@@ -9,6 +9,8 @@ import { priceFromMargin } from "@/lib/pricing";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { useSubscription } from "@/lib/subscriptions";
+import { ProAccess } from "@/components/ProAccess";
 
 export const Route = createFileRoute("/_authenticated/calculator")({
   head: () => ({
@@ -43,6 +45,7 @@ function toISO(d: Date) {
 }
 
 function CalculatorPage() {
+  const subscription = useSubscription();
   const qc = useQueryClient();
   const [name, setName] = useState("");
   const [cost, setCost] = useState("");
@@ -53,6 +56,7 @@ function CalculatorPage() {
 
   const save = useMutation({
     mutationFn: async () => {
+      if (!subscription.pro) throw new Error("Pro is required to save stock items. Your pricing calculations remain free.");
       const product = name.trim();
       if (!product) throw new Error("Give the product a name");
       if (!plan.valid) throw new Error(plan.message ?? "Check the cost price and margin");
@@ -176,7 +180,7 @@ function CalculatorPage() {
         </div>
       </dl>
 
-      <Button
+      {subscription.pro ? <Button
         size="lg"
         className="mt-4 w-full"
         onClick={() => save.mutate()}
@@ -184,7 +188,7 @@ function CalculatorPage() {
       >
         <PackageCheck />
         {save.isPending ? "Saving…" : "Save to Inventory"}
-      </Button>
+      </Button> : <ProAccess feature="Save to Inventory" />}
       {!plan.valid && (cost || margin) && (
         <p className="mt-2 text-center text-sm text-expense">{plan.message}</p>
       )}

@@ -5,6 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { formatZAR } from "@/lib/currency";
 import { invoiceTotals } from "@/lib/invoice-math";
 import { InvoiceStatusBadge } from "@/components/InvoiceStatus";
+import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/invoice/$token")({
   ssr: false,
@@ -68,6 +69,11 @@ function day(iso: string | null | undefined) {
 function SharedInvoicePage() {
   const { token } = Route.useParams();
   const { data: invoice, isLoading } = useQuery(sharedInvoiceQuery(token));
+  const exportAccess = useQuery({ queryKey: ["invoice-export-access", token], queryFn: async () => {
+    const { data, error } = await supabase.rpc("invoice_export_allowed", { p_token: token });
+    if (error) throw error;
+    return data === true;
+  }, retry: 1, refetchInterval: 60000 });
 
   if (isLoading) {
     return (
@@ -186,13 +192,13 @@ function SharedInvoicePage() {
         )}
       </div>
 
-      <button
+      {exportAccess.data === true && !exportAccess.isError && <Button
         type="button"
         onClick={() => window.print()}
         className="no-print mt-5 flex w-full items-center justify-center gap-2 rounded-xl border border-border bg-card py-3 text-sm font-semibold"
       >
         <Printer className="h-4 w-4" /> Print or save as PDF
-      </button>
+      </Button>}
 
       <p className="no-print mt-4 text-center text-xs text-muted-foreground">
         Invoice from SmartBiz SA

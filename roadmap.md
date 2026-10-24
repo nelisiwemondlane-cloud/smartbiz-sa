@@ -1,10 +1,10 @@
 # Roadmap
 
 ## Now
-- [ ] Secure Free/Pro subscriptions and configurable R90 monthly / R900 yearly prices.
-- [ ] Upgrade page, account subscription details and configured Paystack checkout link.
-- [ ] Pro inventory management, low-stock alerts, PDF gating and advanced reports; preserve all record reads.
-- [ ] Verify subscription rules, existing flows and mobile screens.
+- [x] Secure Free/Pro subscriptions and configurable R90 monthly / R900 yearly prices.
+- [x] Upgrade page, account subscription details and safe configurable Paystack checkout placeholder.
+- [x] Pro inventory management, low-stock alerts, PDF gating and advanced reports; preserve all record reads.
+- [x] Verify subscription rules, existing Free sale add/read/delete flow, record retention and mobile/desktop screens.
 - [x] Confirm Calculator and Inventory retain the requested saved-stock flow.
 - [x] Invoice builder: customer phone, direct WhatsApp sharing, and lightweight PDF download.
 - [x] Database: business details, invoices + line items (+ public share lookup), stock/inventory table
@@ -16,4 +16,5 @@
 - Bottom nav now has 5 tabs (Dashboard, Sales, Pricing, Inventory, Invoices) — Inventory added on user request.
 
 ## Later
-- (none)
+- [ ] Connect real Paystack checkout and trusted payment verification — awaiting the owner's checkout link and payment integration details; no live activation is simulated.
+- [ ] Verify a paid Pro account end-to-end — awaiting a verified Pro subscription; Free restrictions and entitlement rules are tested.

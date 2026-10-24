@@ -22,6 +22,20 @@
       "when": 1792523993811,
       "tag": "0002_add_invoices_and_inventory",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1792808292554,
+      "tag": "0003_add_secure_freemium_subscriptions",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1792808482580,
+      "tag": "0004_restrict_subscription_write_grants",
+      "breakpoints": true
     }
   ]
 }

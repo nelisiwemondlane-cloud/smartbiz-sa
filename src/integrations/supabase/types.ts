@@ -49,6 +49,7 @@ export type Database = {
           cost_price: number
           created_at: string
           id: string
+          low_stock_threshold: number
           product_name: string
           quantity: number
           selling_price: number
@@ -59,6 +60,7 @@ export type Database = {
           cost_price?: number
           created_at?: string
           id?: string
+          low_stock_threshold?: number
           product_name: string
           quantity?: number
           selling_price?: number
@@ -69,6 +71,7 @@ export type Database = {
           cost_price?: number
           created_at?: string
           id?: string
+          low_stock_threshold?: number
           product_name?: string
           quantity?: number
           selling_price?: number
@@ -174,6 +177,30 @@ export type Database = {
           },
         ]
       }
+      subscriptions: {
+        Row: {
+          current_period_end: string | null
+          plan_type: string
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          current_period_end?: string | null
+          plan_type?: string
+          status?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          current_period_end?: string | null
+          plan_type?: string
+          status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       transactions: {
         Row: {
           amount: number
@@ -213,6 +240,8 @@ export type Database = {
     }
     Functions: {
       get_invoice_by_token: { Args: { p_token: string }; Returns: Json }
+      has_active_pro: { Args: never; Returns: boolean }
+      invoice_export_allowed: { Args: { p_token: string }; Returns: boolean }
     }
     Enums: {
       [_ in never]: never

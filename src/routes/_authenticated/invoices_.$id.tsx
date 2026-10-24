@@ -22,6 +22,9 @@ import { buildInvoiceText, invoiceTotals, shareUrl, todayISO } from "@/lib/invoi
 import { createInvoicePdf, deliverInvoicePdf, invoiceWhatsAppUrl } from "@/lib/invoice-export";
 import { businessQuery, invoicesQuery, type InvoiceRow } from "@/lib/invoices";
 import { setInvoiceStatus, type InvoiceStatus } from "@/lib/invoices.functions";
+import { authorizeInvoiceExport } from "@/lib/subscriptions.functions";
+import { useSubscription } from "@/lib/subscriptions";
+import { ProAccess } from "@/components/ProAccess";
 import { InvoiceStatusBadge } from "@/components/InvoiceStatus";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -99,6 +102,8 @@ function InvoiceEditor({ invoice }: { invoice: InvoiceRow }) {
   const qc = useQueryClient();
   const navigate = useNavigate();
   const changeStatus = useServerFn(setInvoiceStatus);
+  const authorizePdf = useServerFn(authorizeInvoiceExport);
+  const subscription = useSubscription();
   const { data: business } = useQuery(businessQuery);
 
   const [clientName, setClientName] = useState(invoice.client_name ?? "");
@@ -135,11 +140,12 @@ function InvoiceEditor({ invoice }: { invoice: InvoiceRow }) {
   const [pdfRecord, setPdfRecord] = useState<{ text: string; blob: Blob } | null>(null);
   useEffect(() => {
     let cancelled = false;
-    createInvoicePdf(exportText).then((blob) => {
+    if (!subscription.pro) { setPdfRecord(null); return; }
+    authorizePdf({ data: { text: exportText } }).then(() => createInvoicePdf(exportText)).then((blob) => {
       if (!cancelled) setPdfRecord({ text: exportText, blob });
     }).catch(() => { if (!cancelled) toast.error("Could not prepare the invoice PDF"); });
     return () => { cancelled = true; };
-  }, [exportText]);
+  }, [exportText, subscription.pro, authorizePdf]);
   const link = shareUrl(typeof window !== "undefined" ? window.location.origin : "", invoice.share_token);
 
   const dirty =
@@ -469,15 +475,15 @@ function InvoiceEditor({ invoice }: { invoice: InvoiceRow }) {
         }}>
           <MessageCircle /> Share to WhatsApp
         </Button>
-        <Button size="lg" variant="gold" className="w-full"
+        {subscription.pro ? <Button size="lg" variant="gold" className="w-full"
           disabled={!pdfRecord || pdfRecord.text !== exportText}
           onClick={() => {
-            if (!pdfRecord || pdfRecord.text !== exportText) return;
+            if (!subscription.pro || !pdfRecord || pdfRecord.text !== exportText) return;
             const filename = `${invoice.number.replace(/[^a-zA-Z0-9_-]/g, "-")}.pdf`;
             void deliverInvoicePdf(pdfRecord.blob, filename).catch(() => toast.error("Could not download the PDF"));
           }}>
           <Download /> Download PDF
-        </Button>
+        </Button> : <ProAccess feature="PDF invoice downloads" />}
       </div>
       <div className="grid grid-cols-2 gap-2">
         <Button
