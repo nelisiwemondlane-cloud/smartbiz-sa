@@ -10,6 +10,10 @@
 <!-- LOVABLE:END -->
 
 ## Rules
+- Subscription entitlements are verified by authenticated server functions; inventory mutations also require Pro through restrictive RLS, while all owner record reads stay available. Only trusted payment verification or privileged administration writes subscriptions; checkout redirects never activate plans.
+- Keep plan prices and HTTPS checkout links in the client-safe plan configuration; empty links fail safely without pretending payment succeeded. Subscription access expires at the verified period end and requires active status.
+- Authorize invoice PDF preparation on the server, generate the prepared PDF in the browser, and expose public print only through a token-scoped entitlement lookup; browser-native copying/printing of readable records cannot be prevented.
+- Keep financial reporting calculations in a database-independent module and gate advanced report presentation, never basic transaction records or Dashboard totals.
 - Generate invoice PDFs from the current invoice data in the browser, prepare the file before the download click, and share through a phone-safe delivery helper so downloads preserve user activation.
 
 - Keep the invoice-to-sale sync in the `setInvoiceStatus` server function, not in the UI, so a paid invoice lands on the Dashboard exactly once and can be undone cleanly.

@@ -1,7 +1,7 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
-import { TrendingUp, TrendingDown, Wallet, Plus, Minus, LogOut } from "lucide-react";
+import { TrendingUp, TrendingDown, Wallet, Plus, Minus, LogOut, Settings, BarChart3 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { transactionsQuery } from "@/lib/transactions";
 import { formatZAR, summarise } from "@/lib/currency";
@@ -46,9 +46,10 @@ function Dashboard() {
             <h1 className="font-display text-2xl font-bold">SmartBiz SA</h1>
             <p className="mt-0.5 max-w-[14rem] truncate text-xs opacity-70">{user.email}</p>
           </div>
-          <button onClick={signOut} aria-label="Sign out" className="rounded-full bg-primary-foreground/15 p-2.5">
-            <LogOut className="h-5 w-5" />
-          </button>
+          <div className="flex gap-1">
+            <Button asChild size="icon" variant="ghost"><Link to="/settings" aria-label="Settings"><Settings /></Link></Button>
+            <Button onClick={signOut} aria-label="Sign out" size="icon" variant="ghost"><LogOut /></Button>
+          </div>
         </div>
         <div className="mt-6">
           <p className="text-sm opacity-80">Estimated Net Profit</p>
@@ -77,6 +78,7 @@ function Dashboard() {
       </section>
 
       <AddTransactionDialog kind={dialog ?? "sale"} open={dialog !== null} onOpenChange={(o) => !o && setDialog(null)} />
+      <div className="mt-5 px-4"><Button asChild variant="outline" className="w-full"><Link to="/reports"><BarChart3 /> Performance reports · Pro</Link></Button></div>
     </div>
   );
 }

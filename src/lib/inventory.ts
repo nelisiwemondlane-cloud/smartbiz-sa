@@ -9,6 +9,7 @@ export type InventoryRow = {
   selling_price: number;
   created_at: string;
   updated_at: string;
+  low_stock_threshold?: number;
 };
 
 export const inventoryQuery = queryOptions({
