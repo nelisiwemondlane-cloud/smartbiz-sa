@@ -37,15 +37,20 @@ export function WelcomeModal({ open, onDismiss }: { open: boolean; onDismiss: ()
               Hi there, welcome! 👋
             </DialogPrimitive.Title>
 
-            <DialogPrimitive.Description className="mt-3 space-y-3 text-[15px] leading-relaxed text-mesh-muted">
-              <p>
-                I’m Nelisiwe, founder of SmartBiz SA. I built this app to help small businesses like
-                yours save time, stay organized, and grow with confidence.
-              </p>
-              <p>
-                I’m so glad you’re here—wishing you every success as you explore and build your
-                business with us!
-              </p>
+            <DialogPrimitive.Description
+              asChild
+              className="mt-3 space-y-3 text-[15px] leading-relaxed text-mesh-muted"
+            >
+              <div>
+                <p>
+                  I’m Nelisiwe, founder of SmartBiz SA. I built this app to help small businesses
+                  like yours save time, stay organized, and grow with confidence.
+                </p>
+                <p>
+                  I’m so glad you’re here—wishing you every success as you explore and build your
+                  business with us!
+                </p>
+              </div>
             </DialogPrimitive.Description>
 
             <Button variant="cta" className="mt-6 w-full" onClick={onDismiss}>
