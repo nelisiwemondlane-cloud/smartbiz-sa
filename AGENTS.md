@@ -20,3 +20,4 @@
 - Suggested prices come from profit margin (profit as a share of the selling price), never markup, because that is the figure the owner quotes with.
 - Public invoice views are read through a security-definer lookup keyed on an unguessable share token; never widen a policy to let anonymous users select invoices.
 - Keep money maths (pricing, invoice totals, stock value) in plain `src/lib/*.ts` modules with no database client import, so server functions, components and tests all share one calculation.
+- Keep the onboarding welcome dismissal in browser storage keyed by account id, never a database column, so a blocked or failed write shows the popup again instead of hiding the dashboard.
