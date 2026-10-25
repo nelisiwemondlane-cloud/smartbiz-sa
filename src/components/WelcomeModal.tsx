@@ -1,5 +1,5 @@
 import * as DialogPrimitive from "@radix-ui/react-dialog";
-import founderPhoto from "@/assets/founder.jpg";
+import founderPhoto from "@/assets/founder.jpg.asset.json";
 import { Button } from "@/components/ui/button";
 
 /**
@@ -24,10 +24,10 @@ export function WelcomeModal({ open, onDismiss }: { open: boolean; onDismiss: ()
             <div className="gold-ring mx-auto h-20 w-20 rounded-full p-[3px] shadow-gold">
               <div className="h-full w-full overflow-hidden rounded-full border-2 border-white">
                 <img
-                  src={founderPhoto}
+                  src={founderPhoto.url}
                   alt="Portrait of Nelisiwe, founder of SmartBiz SA"
-                  width={816}
-                  height={816}
+                  width={540}
+                  height={540}
                   className="h-full w-full object-cover"
                 />
               </div>
