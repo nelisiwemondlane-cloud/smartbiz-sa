@@ -1,12 +1,14 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { TrendingUp, TrendingDown, Wallet, Plus, Minus, LogOut, Settings, BarChart3 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { transactionsQuery } from "@/lib/transactions";
 import { formatZAR, summarise } from "@/lib/currency";
 import { Button } from "@/components/ui/button";
 import { AddTransactionDialog } from "@/components/AddTransactionDialog";
+import { WelcomeModal } from "@/components/WelcomeModal";
+import { hasSeenWelcome, markWelcomeSeen } from "@/lib/onboarding";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
   head: () => ({
@@ -27,8 +29,18 @@ function Dashboard() {
   const { data = [], isLoading } = useQuery(transactionsQuery);
   const { sales, expenses, profit } = summarise(data);
   const [dialog, setDialog] = useState<null | "sale" | "expense">(null);
+  const [welcomeOpen, setWelcomeOpen] = useState(false);
   const qc = useQueryClient();
   const navigate = useNavigate();
+
+  useEffect(() => {
+    if (!hasSeenWelcome(window.localStorage, user.id)) setWelcomeOpen(true);
+  }, [user.id]);
+
+  function dismissWelcome() {
+    markWelcomeSeen(window.localStorage, user.id);
+    setWelcomeOpen(false);
+  }
 
   async function signOut() {
     await qc.cancelQueries();
@@ -78,6 +90,7 @@ function Dashboard() {
       </section>
 
       <AddTransactionDialog kind={dialog ?? "sale"} open={dialog !== null} onOpenChange={(o) => !o && setDialog(null)} />
+      <WelcomeModal open={welcomeOpen} onDismiss={dismissWelcome} />
       <div className="mt-5 px-4"><Button asChild variant="outline" className="w-full"><Link to="/reports"><BarChart3 /> Performance reports · Pro</Link></Button></div>
     </div>
   );
