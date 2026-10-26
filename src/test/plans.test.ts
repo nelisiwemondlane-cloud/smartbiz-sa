@@ -4,7 +4,7 @@ import { isPro, PLAN_CONFIG, checkoutLink } from "@/lib/plans";
 describe("subscription rules", () => {
   const now = Date.parse("2026-10-24T00:00:00Z");
   it("Free costs R0", () => expect(PLAN_CONFIG.free.price).toBe(0));
-  it("Pro costs R90 per month", () => expect(PLAN_CONFIG.pro.monthlyPrice).toBe(90));
+  it("Pro costs R89 per month", () => expect(PLAN_CONFIG.pro.monthlyPrice).toBe(89));
   it("Pro costs R900 per year", () => expect(PLAN_CONFIG.pro.yearlyPrice).toBe(900));
   it("missing subscriptions are Free", () => expect(isPro(null, now)).toBe(false));
   it("Free cannot access Pro even when active", () => expect(isPro({ plan_type: "free", status: "active", current_period_end: "2027-01-01" }, now)).toBe(false));
