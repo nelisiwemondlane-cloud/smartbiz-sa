@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
 export const Route = createFileRoute("/auth")({
+  validateSearch: (s: Record<string, unknown>): { mode?: "signup" } => (s.mode === "signup" ? { mode: "signup" } : {}),
   head: () => ({
     meta: [
       { title: "Sign in — SmartBiz SA" },
@@ -22,7 +23,8 @@ export const Route = createFileRoute("/auth")({
 
 function AuthPage() {
   const navigate = useNavigate();
-  const [mode, setMode] = useState<"signin" | "signup">("signin");
+  const search = Route.useSearch();
+  const [mode, setMode] = useState<"signin" | "signup" | "forgot">(search.mode ?? "signin");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
@@ -30,15 +32,20 @@ function AuthPage() {
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
+    if (busy) return;
     setBusy(true);
     try {
-      if (mode === "signin") {
-        const { error } = await supabase.auth.signInWithPassword({ email, password });
+      if (mode === "forgot") {
+        const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), { redirectTo: `${window.location.origin}/reset-password` });
+        if (error) throw error;
+        setSent(true);
+      } else if (mode === "signin") {
+        const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
         if (error) throw error;
         navigate({ to: "/dashboard", replace: true });
       } else {
         const { data, error } = await supabase.auth.signUp({
-          email,
+          email: email.trim(),
           password,
           options: { emailRedirectTo: window.location.origin },
         });
@@ -47,7 +54,8 @@ function AuthPage() {
         else setSent(true);
       }
     } catch (err) {
-      toast.error((err as Error).message);
+      const msg = (err as Error).message;
+      toast.error(/invalid login/i.test(msg) ? "Email or password is incorrect." : msg);
     } finally {
       setBusy(false);
     }
@@ -60,7 +68,7 @@ function AuthPage() {
           R
         </div>
         <h1 className="font-display text-3xl font-bold">SmartBiz SA</h1>
-        <p className="mt-2 opacity-85">Know your numbers. Grow your business.</p>
+        <p className="mt-2 opacity-85">Growing Local Enterprises.</p>
       </div>
 
       <div className="-mt-6 flex-1 px-4">
@@ -69,7 +77,7 @@ function AuthPage() {
             <div className="space-y-3 text-center">
               <h2 className="font-display text-xl font-semibold">Check your email</h2>
               <p className="text-sm text-muted-foreground">
-                We sent a confirmation link to <strong>{email}</strong>. Click it, then sign in.
+                {mode === "forgot" ? <>If an account exists for <strong>{email}</strong>, we sent a link to choose a new password.</> : <>We sent a confirmation link to <strong>{email}</strong>. Click it, then sign in.</>}
               </p>
               <Button variant="outline" className="w-full" onClick={() => { setSent(false); setMode("signin"); }}>
                 Back to sign in
@@ -78,25 +86,31 @@ function AuthPage() {
           ) : (
             <form onSubmit={submit} className="space-y-4">
               <h2 className="font-display text-xl font-semibold">
-                {mode === "signin" ? "Welcome back" : "Create your account"}
+                {mode === "signin" ? "Welcome back" : mode === "signup" ? "Create your account" : "Reset your password"}
               </h2>
               <div className="space-y-1.5">
                 <Label htmlFor="email">Email</Label>
                 <Input id="email" type="email" required className="h-11" value={email} onChange={(e) => setEmail(e.target.value)} />
               </div>
-              <div className="space-y-1.5">
-                <Label htmlFor="password">Password</Label>
-                <Input id="password" type="password" required minLength={6} className="h-11" value={password} onChange={(e) => setPassword(e.target.value)} />
-              </div>
+              {mode !== "forgot" && (
+                <div className="space-y-1.5">
+                  <div className="flex items-center justify-between">
+                    <Label htmlFor="password">Password</Label>
+                    {mode === "signin" && <button type="button" className="text-xs font-medium text-primary underline-offset-2 hover:underline" onClick={() => setMode("forgot")}>Forgot password?</button>}
+                  </div>
+                  <Input id="password" type="password" required minLength={6} autoComplete={mode === "signup" ? "new-password" : "current-password"} className="h-11" value={password} onChange={(e) => setPassword(e.target.value)} />
+                  {mode === "signup" && <p className="text-xs text-muted-foreground">At least 6 characters.</p>}
+                </div>
+              )}
               <Button type="submit" size="lg" className="w-full" disabled={busy}>
-                {busy ? "Please wait…" : mode === "signin" ? "Sign in" : "Sign up"}
+                {busy ? "Please wait…" : mode === "signin" ? "Sign in" : mode === "signup" ? "Create account" : "Send reset link"}
               </Button>
               <button
                 type="button"
                 className="w-full text-sm text-muted-foreground"
                 onClick={() => setMode(mode === "signin" ? "signup" : "signin")}
               >
-                {mode === "signin" ? "New here? Create an account" : "Already have an account? Sign in"}
+                {mode === "signin" ? "New here? Create an account" : mode === "signup" ? "Already have an account? Sign in" : "Back to sign in"}
               </button>
             </form>
           )}

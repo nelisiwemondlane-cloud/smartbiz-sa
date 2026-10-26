@@ -84,15 +84,15 @@
 
 :root {
   --radius: 0.875rem;
-  --background: oklch(0.975 0.008 95);
-  --foreground: oklch(0.2 0.03 160);
+  --background: oklch(0.968 0.008 95);
+  --foreground: oklch(0.21 0.025 160);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.2 0.03 160);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.2 0.03 160);
-  --primary: oklch(0.42 0.1 160);
+  --primary: oklch(0.32 0.06 160);
   --primary-foreground: oklch(0.98 0.01 95);
-  --primary-glow: oklch(0.55 0.13 155);
+  --primary-glow: oklch(0.45 0.09 158);
   --gradient-hero: linear-gradient(140deg, var(--primary), var(--primary-glow));
   /* Founder welcome modal: vibrant mesh washes, metallic ring, gradient CTA. */
   --mesh-base: oklch(0.985 0.006 95);
@@ -123,7 +123,7 @@
   --secondary-foreground: oklch(0.3 0.06 160);
   --muted: oklch(0.94 0.012 95);
   --muted-foreground: oklch(0.5 0.025 160);
-  --accent: oklch(0.8 0.15 80);
+  --accent: oklch(0.8 0.1 85);
   --accent-foreground: oklch(0.25 0.05 60);
   --expense: oklch(0.58 0.18 30);
   --expense-foreground: oklch(0.98 0.01 95);
