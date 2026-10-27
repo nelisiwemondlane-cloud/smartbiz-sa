@@ -1,7 +1,8 @@
 # Roadmap
 
 ## Now
-- [x] Secure Free/Pro subscriptions and configurable R90 monthly / R900 yearly prices.
+- [x] Secure Free/Pro subscriptions and configurable R89 monthly / R900 yearly prices.
+- [x] Brand refresh: forest green/gold/ivory, tagline, public home page, password recovery, Dashboard trend + recent activity.
 - [x] Upgrade page, account subscription details and safe configurable Paystack checkout placeholder.
 - [x] Pro inventory management, low-stock alerts, PDF gating and advanced reports; preserve all record reads.
 - [x] Verify subscription rules, existing Free sale add/read/delete flow, record retention and mobile/desktop screens.

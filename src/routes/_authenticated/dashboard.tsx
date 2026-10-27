@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { AddTransactionDialog } from "@/components/AddTransactionDialog";
 import { WelcomeModal } from "@/components/WelcomeModal";
 import { hasSeenWelcome, markWelcomeSeen } from "@/lib/onboarding";
+import { monthlyTrend } from "@/lib/trends";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
   head: () => ({
@@ -26,7 +27,7 @@ export const Route = createFileRoute("/_authenticated/dashboard")({
 
 function Dashboard() {
   const { user } = Route.useRouteContext();
-  const { data = [], isLoading } = useQuery(transactionsQuery);
+  const { data = [], isLoading, isError, refetch } = useQuery(transactionsQuery);
   const { sales, expenses, profit } = summarise(data);
   const [dialog, setDialog] = useState<null | "sale" | "expense">(null);
   const [welcomeOpen, setWelcomeOpen] = useState(false);
@@ -54,7 +55,7 @@ function Dashboard() {
       <header className="bg-hero rounded-b-[2rem] px-5 pb-8 pt-10 text-primary-foreground">
         <div className="flex items-center justify-between">
           <div>
-            <p className="text-sm opacity-80">Sawubona 👋</p>
+            <p className="text-sm opacity-80">Sawubona 👋 · Growing Local Enterprises.</p>
             <h1 className="font-display text-2xl font-bold">SmartBiz SA</h1>
             <p className="mt-0.5 max-w-[14rem] truncate text-xs opacity-70">{user.email}</p>
           </div>
@@ -88,6 +89,15 @@ function Dashboard() {
           </Button>
         </div>
       </section>
+
+      {isError && (
+        <div role="alert" className="mx-4 mt-4 rounded-xl border border-expense/40 bg-card p-3 text-sm">
+          Your figures couldn't load. Your records are safe. <button className="font-semibold text-primary underline" onClick={() => void refetch()}>Try again</button>
+        </div>
+      )}
+
+      {!isLoading && !isError && <Trend rows={data} />}
+      {!isLoading && !isError && <Recent rows={data} onAdd={() => setDialog("sale")} />}
 
       <AddTransactionDialog kind={dialog ?? "sale"} open={dialog !== null} onOpenChange={(o) => !o && setDialog(null)} />
       <WelcomeModal open={welcomeOpen} onDismiss={dismissWelcome} />
@@ -125,5 +135,65 @@ function SummaryCard({
         {hint && <p className="text-xs text-muted-foreground">{hint}</p>}
       </div>
     </div>
+  );
+}
+
+type Row = { id: string; kind: string; amount: number; description: string; category: string; occurred_on: string };
+
+function Trend({ rows }: { rows: Row[] }) {
+  const now = new Date();
+  const points = monthlyTrend(rows, `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`);
+  const max = Math.max(1, ...points.flatMap((p) => [p.sales, p.expenses]));
+  if (!points.some((p) => p.sales || p.expenses)) return null;
+  return (
+    <section className="mx-4 mt-6 rounded-2xl border border-border bg-card p-4 shadow-card">
+      <h2 className="font-display text-sm font-semibold">Last 6 months</h2>
+      <div className="mt-1 flex gap-4 text-xs text-muted-foreground">
+        <span className="flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-primary" />Sales</span>
+        <span className="flex items-center gap-1"><span className="h-2 w-2 rounded-full bg-accent" />Expenses</span>
+      </div>
+      <div className="mt-3 flex h-32 items-end justify-between gap-2">
+        {points.map((p) => (
+          <div key={p.month} className="flex flex-1 flex-col items-center gap-1" title={`${p.label}: sales ${formatZAR(p.sales)}, expenses ${formatZAR(p.expenses)}, profit ${formatZAR(p.profit)}`}>
+            <div className="flex h-24 w-full items-end justify-center gap-0.5">
+              <div className="w-1/3 rounded-t bg-primary transition-all" style={{ height: `${(p.sales / max) * 100}%` }} />
+              <div className="w-1/3 rounded-t bg-accent transition-all" style={{ height: `${(p.expenses / max) * 100}%` }} />
+            </div>
+            <span className="text-[10px] text-muted-foreground">{p.label}</span>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function Recent({ rows, onAdd }: { rows: Row[]; onAdd: () => void }) {
+  const recent = rows.slice(0, 5);
+  return (
+    <section className="mt-6 px-4">
+      <div className="mb-3 flex items-center justify-between">
+        <h2 className="font-display text-sm font-semibold uppercase tracking-wide text-muted-foreground">Recent activity</h2>
+        {recent.length > 0 && <Link to="/transactions" className="text-sm font-medium text-primary">See all</Link>}
+      </div>
+      {recent.length === 0 ? (
+        <div className="rounded-2xl border border-dashed border-border bg-card p-5 text-center">
+          <p className="font-medium">No sales or expenses yet</p>
+          <p className="mt-1 text-sm text-muted-foreground">Record your first sale and your profit will appear here.</p>
+          <Button className="mt-3" onClick={onAdd}><Plus /> Add your first sale</Button>
+        </div>
+      ) : (
+        <ul className="divide-y divide-border rounded-2xl border border-border bg-card">
+          {recent.map((r) => (
+            <li key={r.id} className="flex items-center justify-between gap-3 px-4 py-3">
+              <div className="min-w-0">
+                <p className="truncate text-sm font-medium">{r.description || r.category}</p>
+                <p className="text-xs text-muted-foreground">{r.category} · {new Date(r.occurred_on).toLocaleDateString("en-ZA", { day: "numeric", month: "short" })}</p>
+              </div>
+              <span className={`shrink-0 font-semibold ${r.kind === "sale" ? "text-success" : "text-expense"}`}>{r.kind === "sale" ? "+" : "−"}{formatZAR(Number(r.amount))}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
   );
 }
