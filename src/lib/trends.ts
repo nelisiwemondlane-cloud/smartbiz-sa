@@ -3,7 +3,7 @@ export type TrendPoint = { month: string; label: string; sales: number; expenses
 
 /** Monthly sales/expenses/profit for the `count` months ending at `end` (YYYY-MM), oldest first. */
 export function monthlyTrend(rows: TrendRow[], end: string, count = 6): TrendPoint[] {
-  const [y, m] = end.split("-").map(Number);
+  const [y = 1970, m = 1] = end.split("-").map(Number);
   const points: TrendPoint[] = [];
   for (let i = count - 1; i >= 0; i--) {
     const d = new Date(Date.UTC(y, m - 1 - i, 1));

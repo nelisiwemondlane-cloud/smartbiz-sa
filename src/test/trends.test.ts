@@ -15,7 +15,7 @@ describe("monthly trend", () => {
   it("profit is sales minus expenses per month", () => {
     const t = monthlyTrend(rows, "2026-10");
     expect(t[5]).toMatchObject({ sales: 1000, expenses: 250, profit: 750 });
-    expect(t[4].profit).toBe(400);
+    expect(t[4]?.profit).toBe(400);
   });
   it("ignores months outside the window", () => {
     expect(monthlyTrend(rows, "2026-10").reduce((s, p) => s + p.sales, 0)).toBe(1400);
