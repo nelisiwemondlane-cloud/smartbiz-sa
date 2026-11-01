@@ -19,6 +19,7 @@ const buttonVariants = cva(
         expense: "bg-expense text-expense-foreground shadow hover:bg-expense/90",
         gold: "bg-accent text-accent-foreground shadow hover:bg-accent/90",
         cta: "bg-cta text-cta-foreground font-bold shadow-cta hover:brightness-[1.07] active:scale-[0.99]",
+        whatsapp: "bg-whatsapp text-whatsapp-foreground font-bold shadow hover:brightness-[1.06] active:scale-[0.99]",
       },
       size: {
         default: "h-9 px-4 py-2",

@@ -72,6 +72,8 @@
   --color-cta-blue: var(--cta-blue);
   --color-cta-teal: var(--cta-teal);
   --color-cta-foreground: var(--cta-foreground);
+  --color-whatsapp: var(--whatsapp);
+  --color-whatsapp-foreground: var(--whatsapp-foreground);
   --color-gold-light: var(--gold-light);
   --color-gold-mid: var(--gold-mid);
   --color-gold-deep: var(--gold-deep);
