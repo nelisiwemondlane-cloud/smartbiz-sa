@@ -65,7 +65,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
-      { title: "SmartBiz SA" },
+      { title: "BizMind SA" },
       { name: "description", content: "Track sales, expenses and profit in Rand for your South African small business." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

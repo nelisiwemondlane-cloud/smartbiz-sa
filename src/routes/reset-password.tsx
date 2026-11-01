@@ -9,10 +9,10 @@ import { Label } from "@/components/ui/label";
 export const Route = createFileRoute("/reset-password")({
   head: () => ({
     meta: [
-      { title: "Choose a new password — SmartBiz SA" },
-      { name: "description", content: "Set a new password for your SmartBiz SA account." },
-      { property: "og:title", content: "Choose a new password — SmartBiz SA" },
-      { property: "og:description", content: "Set a new password for your SmartBiz SA account." },
+      { title: "Choose a new password — BizMind SA" },
+      { name: "description", content: "Set a new password for your BizMind SA account." },
+      { property: "og:title", content: "Choose a new password — BizMind SA" },
+      { property: "og:description", content: "Set a new password for your BizMind SA account." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],

@@ -25,7 +25,7 @@ export function WelcomeModal({ open, onDismiss }: { open: boolean; onDismiss: ()
               <div className="h-full w-full overflow-hidden rounded-full border-2 border-white">
                 <img
                   src={founderPhoto.url}
-                  alt="Portrait of Nelisiwe, founder of SmartBiz SA"
+                  alt="Portrait of Nelisiwe, founder of BizMind SA"
                   width={540}
                   height={540}
                   className="h-full w-full object-cover"
@@ -43,7 +43,7 @@ export function WelcomeModal({ open, onDismiss }: { open: boolean; onDismiss: ()
             >
               <div>
                 <p>
-                  I’m Nelisiwe, founder of SmartBiz SA. I built this app to help small businesses
+                  I’m Nelisiwe, founder of BizMind SA. I built this app to help small businesses
                   like yours save time, stay organized, and grow with confidence.
                 </p>
                 <p>

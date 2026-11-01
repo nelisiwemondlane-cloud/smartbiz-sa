@@ -13,13 +13,13 @@ import { Textarea } from "@/components/ui/textarea";
 export const Route = createFileRoute("/_authenticated/business")({
   head: () => ({
     meta: [
-      { title: "Business details — SmartBiz SA" },
+      { title: "Business details — BizMind SA" },
       {
         name: "description",
         content:
           "Save your trading name, contact details and VAT vendor number once — every invoice you send shows them.",
       },
-      { property: "og:title", content: "Business details — SmartBiz SA" },
+      { property: "og:title", content: "Business details — BizMind SA" },
       {
         property: "og:description",
         content: "Your business details, printed on every invoice.",

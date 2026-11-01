@@ -1,6 +1,6 @@
 export const PLAN_CONFIG = {
-  free: { name: "SmartBiz Free", price: 0 },
-  pro: { name: "SmartBiz Pro", monthlyPrice: 89, yearlyPrice: 900 },
+  free: { name: "BizMind Free", price: 0 },
+  pro: { name: "BizMind Pro", monthlyPrice: 89, yearlyPrice: 900 },
   checkout: { monthly: "", yearly: "", management: "" },
 } as const;
 

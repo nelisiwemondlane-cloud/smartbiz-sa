@@ -10,10 +10,10 @@ export const Route = createFileRoute("/auth")({
   validateSearch: (s: Record<string, unknown>): { mode?: "signup" } => (s["mode"] === "signup" ? { mode: "signup" } : {}),
   head: () => ({
     meta: [
-      { title: "Sign in — SmartBiz SA" },
-      { name: "description", content: "Sign in or create your SmartBiz SA account." },
-      { property: "og:title", content: "Sign in — SmartBiz SA" },
-      { property: "og:description", content: "Sign in or create your SmartBiz SA account." },
+      { title: "Sign in — BizMind SA" },
+      { name: "description", content: "Sign in or create your BizMind SA account." },
+      { property: "og:title", content: "Sign in — BizMind SA" },
+      { property: "og:description", content: "Sign in or create your BizMind SA account." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -67,7 +67,7 @@ function AuthPage() {
         <div className="mb-6 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-accent font-display text-xl font-extrabold text-accent-foreground">
           R
         </div>
-        <h1 className="font-display text-3xl font-bold">SmartBiz SA</h1>
+        <h1 className="font-display text-3xl font-bold">BizMind SA</h1>
         <p className="mt-2 opacity-85">Growing Local Enterprises.</p>
       </div>
 

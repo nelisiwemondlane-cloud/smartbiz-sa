@@ -14,13 +14,13 @@ import { ProAccess } from "@/components/ProAccess";
 export const Route = createFileRoute("/_authenticated/inventory")({
   head: () => ({
     meta: [
-      { title: "Inventory — SmartBiz SA" },
+      { title: "Inventory — BizMind SA" },
       {
         name: "description",
         content:
           "See every product you sell with its quantity on hand, cost price and selling price, and update stock as things move.",
       },
-      { property: "og:title", content: "Inventory — SmartBiz SA" },
+      { property: "og:title", content: "Inventory — BizMind SA" },
       {
         property: "og:description",
         content: "Track your stock quantities, cost prices and selling prices in Rand.",

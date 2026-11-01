@@ -18,9 +18,9 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 export const Route = createFileRoute("/_authenticated/transactions")({
   head: () => ({
     meta: [
-      { title: "Sales & Expenses — SmartBiz SA" },
+      { title: "Sales & Expenses — BizMind SA" },
       { name: "description", content: "Add and review every sale and expense, in Rand." },
-      { property: "og:title", content: "Sales & Expenses — SmartBiz SA" },
+      { property: "og:title", content: "Sales & Expenses — BizMind SA" },
       { property: "og:description", content: "Add and review every sale and expense, in Rand." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

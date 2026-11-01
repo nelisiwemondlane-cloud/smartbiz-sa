@@ -12,8 +12,8 @@ import { formatZAR } from "@/lib/currency";
 
 export const Route = createFileRoute("/_authenticated/reports")({
   head: () => ({ meta: [
-    { title: "Performance reports — SmartBiz SA" }, { name: "description", content: "Monthly financial performance, profit margin and expense reports for SmartBiz Pro." },
-    { property: "og:title", content: "Performance reports — SmartBiz SA" }, { property: "og:description", content: "Monthly business performance in Rand." },
+    { title: "Performance reports — BizMind SA" }, { name: "description", content: "Monthly financial performance, profit margin and expense reports for BizMind Pro." },
+    { property: "og:title", content: "Performance reports — BizMind SA" }, { property: "og:description", content: "Monthly business performance in Rand." },
     { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" },
   ] }), component: Reports,
 });

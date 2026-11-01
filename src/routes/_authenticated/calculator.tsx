@@ -15,13 +15,13 @@ import { ProAccess } from "@/components/ProAccess";
 export const Route = createFileRoute("/_authenticated/calculator")({
   head: () => ({
     meta: [
-      { title: "Profit & Pricing Calculator — SmartBiz SA" },
+      { title: "Profit & Pricing Calculator — BizMind SA" },
       {
         name: "description",
         content:
           "Enter a cost price and your target profit margin to get a recommended selling price in Rand, then save the product to your stock list.",
       },
-      { property: "og:title", content: "Profit & Pricing Calculator — SmartBiz SA" },
+      { property: "og:title", content: "Profit & Pricing Calculator — BizMind SA" },
       {
         property: "og:description",
         content: "Work out your selling price from cost and profit margin, in Rand.",

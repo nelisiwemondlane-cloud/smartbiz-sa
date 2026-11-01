@@ -11,12 +11,12 @@ export const Route = createFileRoute("/invoice/$token")({
   ssr: false,
   head: () => ({
     meta: [
-      { title: "Invoice — SmartBiz SA" },
+      { title: "Invoice — BizMind SA" },
       {
         name: "description",
         content: "A copy of your invoice, with totals and VAT in South African Rand.",
       },
-      { property: "og:title", content: "Invoice — SmartBiz SA" },
+      { property: "og:title", content: "Invoice — BizMind SA" },
       {
         property: "og:description",
         content: "View this invoice and its total in Rand.",
@@ -201,7 +201,7 @@ function SharedInvoicePage() {
       </Button>}
 
       <p className="no-print mt-4 text-center text-xs text-muted-foreground">
-        Invoice from SmartBiz SA
+        Invoice from BizMind SA
       </p>
     </div>
   );
