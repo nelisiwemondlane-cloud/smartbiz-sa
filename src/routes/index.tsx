@@ -43,6 +43,7 @@ function Landing() {
           </div>
           <h1 className="mt-10 max-w-xl font-display text-4xl font-extrabold leading-tight md:text-5xl">Growing Local Enterprises.</h1>
           <p className="mt-4 max-w-lg text-base opacity-85">The simple money app for South African small businesses, traders and start-ups. Know your numbers in Rand, every day.</p>
+          <p className="mt-3 text-sm font-semibold tracking-wide text-accent">Think smarter. Manage better. Grow stronger.</p>
           <div className="mt-8 flex flex-wrap gap-3">
             {signedIn ? (
               <Button asChild size="lg" variant="secondary"><Link to="/dashboard">Open my dashboard</Link></Button>
