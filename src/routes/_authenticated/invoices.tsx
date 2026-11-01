@@ -12,13 +12,13 @@ import { Button } from "@/components/ui/button";
 export const Route = createFileRoute("/_authenticated/invoices")({
   head: () => ({
     meta: [
-      { title: "Invoices — SmartBiz SA" },
+      { title: "Invoices — BizMind SA" },
       {
         name: "description",
         content:
           "Create invoices in Rand with line items and 15% VAT, mark them paid, and send customers a link they can open on any phone.",
       },
-      { property: "og:title", content: "Invoices — SmartBiz SA" },
+      { property: "og:title", content: "Invoices — BizMind SA" },
       {
         property: "og:description",
         content: "Create and send invoices in Rand, with VAT calculated for you.",

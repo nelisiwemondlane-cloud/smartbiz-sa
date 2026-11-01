@@ -37,12 +37,12 @@ import { cn } from "@/lib/utils";
 export const Route = createFileRoute("/_authenticated/invoices_/$id")({
   head: () => ({
     meta: [
-      { title: "Invoice — SmartBiz SA" },
+      { title: "Invoice — BizMind SA" },
       {
         name: "description",
         content: "Fill in your client and line items, then send the invoice link.",
       },
-      { property: "og:title", content: "Invoice — SmartBiz SA" },
+      { property: "og:title", content: "Invoice — BizMind SA" },
       {
         property: "og:description",
         content: "Build an invoice in Rand with VAT calculated for you.",

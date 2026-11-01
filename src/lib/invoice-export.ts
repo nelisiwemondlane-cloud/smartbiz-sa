@@ -15,8 +15,8 @@ export function invoiceWhatsAppUrl(phone: string, text: string): string {
 /** Small, searchable PDF made from invoice data; no screenshots or network needed. */
 export async function createInvoicePdf(text: string): Promise<Blob> {
   const pdf = await PDFDocument.create();
-  pdf.setTitle("SmartBiz SA invoice");
-  pdf.setCreator("SmartBiz SA");
+  pdf.setTitle("BizMind SA invoice");
+  pdf.setCreator("BizMind SA");
   const font = await pdf.embedFont(StandardFonts.Helvetica);
   let page = pdf.addPage([595.28, 841.89]);
   let y = 790;

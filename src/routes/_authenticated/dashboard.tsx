@@ -14,9 +14,9 @@ import { monthlyTrend } from "@/lib/trends";
 export const Route = createFileRoute("/_authenticated/dashboard")({
   head: () => ({
     meta: [
-      { title: "Dashboard — SmartBiz SA" },
+      { title: "Dashboard — BizMind SA" },
       { name: "description", content: "Your sales, expenses and net profit in Rand." },
-      { property: "og:title", content: "Dashboard — SmartBiz SA" },
+      { property: "og:title", content: "Dashboard — BizMind SA" },
       { property: "og:description", content: "Your sales, expenses and net profit in Rand." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -56,7 +56,7 @@ function Dashboard() {
         <div className="flex items-center justify-between">
           <div>
             <p className="text-sm opacity-80">Sawubona 👋 · Growing Local Enterprises.</p>
-            <h1 className="font-display text-2xl font-bold">SmartBiz SA</h1>
+            <h1 className="font-display text-2xl font-bold">BizMind SA</h1>
             <p className="mt-0.5 max-w-[14rem] truncate text-xs opacity-70">{user.email}</p>
           </div>
           <div className="flex gap-1">

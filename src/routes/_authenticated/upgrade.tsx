@@ -8,10 +8,10 @@ import { useSubscription } from "@/lib/subscriptions";
 
 export const Route = createFileRoute("/_authenticated/upgrade")({
   head: () => ({ meta: [
-    { title: "Upgrade to Pro — SmartBiz SA" },
-    { name: "description", content: "Compare SmartBiz Free and Pro, with monthly and annual plans for South African businesses." },
-    { property: "og:title", content: "Upgrade to Pro — SmartBiz SA" },
-    { property: "og:description", content: "Choose the right SmartBiz SA plan for your business." },
+    { title: "Upgrade to Pro — BizMind SA" },
+    { name: "description", content: "Compare BizMind Free and Pro, with monthly and annual plans for South African businesses." },
+    { property: "og:title", content: "Upgrade to Pro — BizMind SA" },
+    { property: "og:description", content: "Choose the right BizMind SA plan for your business." },
     { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" },
   ] }), component: Upgrade,
 });
@@ -24,9 +24,9 @@ function Upgrade() {
   return <main className="px-4 pt-8 pb-6">
     <Button asChild variant="ghost" className="mb-4"><Link to="/settings"><ArrowLeft /> Settings</Link></Button>
     <Crown className="mb-3 h-9 w-9 text-primary" />
-    <h1 className="font-display text-2xl font-bold">SmartBiz Pro</h1>
+    <h1 className="font-display text-2xl font-bold">BizMind Pro</h1>
     <p className="mt-2 text-sm text-muted-foreground">More insight. Better stock control.</p>
-    <p className="mt-3 text-sm font-medium">{plan.isPending ? "Checking your plan…" : plan.isError ? "Your plan is temporarily unavailable" : plan.pro ? "Your Pro plan is active" : "Current plan: SmartBiz Free"}</p>
+    <p className="mt-3 text-sm font-medium">{plan.isPending ? "Checking your plan…" : plan.isError ? "Your plan is temporarily unavailable" : plan.pro ? "Your Pro plan is active" : "Current plan: BizMind Free"}</p>
     <div className="mt-5 grid grid-cols-2 gap-2" role="group" aria-label="Billing interval">
       <Button variant={interval === "monthly" ? "default" : "outline"} aria-pressed={interval === "monthly"} onClick={() => setInterval("monthly")}>Monthly</Button>
       <Button variant={interval === "yearly" ? "default" : "outline"} aria-pressed={interval === "yearly"} onClick={() => setInterval("yearly")}>Yearly</Button>

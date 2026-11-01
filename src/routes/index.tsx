@@ -8,9 +8,9 @@ import { PLAN_CONFIG } from "@/lib/plans";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "SmartBiz SA — Growing Local Enterprises" },
+      { title: "BizMind SA — Growing Local Enterprises" },
       { name: "description", content: "Track sales, expenses, profit, stock and invoices in Rand — built for South African small businesses." },
-      { property: "og:title", content: "SmartBiz SA — Growing Local Enterprises" },
+      { property: "og:title", content: "BizMind SA — Growing Local Enterprises" },
       { property: "og:description", content: "Sales, expenses, profit and invoices in Rand for SA small businesses." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -38,11 +38,12 @@ function Landing() {
       <header className="bg-hero px-6 pb-14 pt-12 text-primary-foreground">
         <div className="mx-auto max-w-4xl">
           <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-accent font-display text-xl font-extrabold text-accent-foreground">R</div>
-            <span className="font-display text-lg font-bold">SmartBiz SA</span>
+            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-accent font-display text-xl font-extrabold text-accent-foreground">B</div>
+            <span className="font-display text-lg font-bold">BizMind SA</span>
           </div>
           <h1 className="mt-10 max-w-xl font-display text-4xl font-extrabold leading-tight md:text-5xl">Growing Local Enterprises.</h1>
           <p className="mt-4 max-w-lg text-base opacity-85">The simple money app for South African small businesses, traders and start-ups. Know your numbers in Rand, every day.</p>
+          <p className="mt-3 text-sm font-semibold tracking-wide text-accent">Think smarter. Manage better. Grow stronger.</p>
           <div className="mt-8 flex flex-wrap gap-3">
             {signedIn ? (
               <Button asChild size="lg" variant="secondary"><Link to="/dashboard">Open my dashboard</Link></Button>
@@ -71,7 +72,7 @@ function Landing() {
           <p className="mt-2 font-display text-2xl font-bold">{PLAN_CONFIG.pro.name} · R{PLAN_CONFIG.pro.monthlyPrice}/month</p>
         </div>
       </main>
-      <footer className="pb-8 text-center text-xs text-muted-foreground">© SmartBiz SA · Growing Local Enterprises.</footer>
+      <footer className="pb-8 text-center text-xs text-muted-foreground">© BizMind SA · Growing Local Enterprises.</footer>
     </div>
   );
 }

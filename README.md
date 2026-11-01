@@ -1,6 +1,6 @@
-# SmartBiz SA 
+# BizMind SA 
 
-Create a mobile-first web app called SmartBiz SA tailored for South African small businesses. Use South African Rand (R / ZAR) as the default currency formatting everywhere. Integrate Supabase Authentication for email login and sign-up. Create a clean bottom navigation bar with 4 tabs: Dashboard, Sales & Expenses, Calculator, and Invoices. On the Dashboard tab, display three top summary cards: Total Sales (R), Total Expenses (R), and Estimated Net Profit (R = Sales - Expenses). Add a quick-action button 'Add Sale' and 'Add Expense'."
+Create a mobile-first web app called BizMind SA tailored for South African small businesses. Use South African Rand (R / ZAR) as the default currency formatting everywhere. Integrate Supabase Authentication for email login and sign-up. Create a clean bottom navigation bar with 4 tabs: Dashboard, Sales & Expenses, Calculator, and Invoices. On the Dashboard tab, display three top summary cards: Total Sales (R), Total Expenses (R), and Estimated Net Profit (R = Sales - Expenses). Add a quick-action button 'Add Sale' and 'Add Expense'."
 
 This project was built with [Lovable](https://lovable.dev).
 

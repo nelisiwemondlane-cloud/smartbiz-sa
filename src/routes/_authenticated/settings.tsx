@@ -9,8 +9,8 @@ import { toast } from "sonner";
 
 export const Route = createFileRoute("/_authenticated/settings")({
   head: () => ({ meta: [
-    { title: "Settings & subscription — SmartBiz SA" }, { name: "description", content: "Manage your SmartBiz SA account, business details and subscription." },
-    { property: "og:title", content: "Settings & subscription — SmartBiz SA" }, { property: "og:description", content: "Your account and SmartBiz SA plan." },
+    { title: "Settings & subscription — BizMind SA" }, { name: "description", content: "Manage your BizMind SA account, business details and subscription." },
+    { property: "og:title", content: "Settings & subscription — BizMind SA" }, { property: "og:description", content: "Your account and BizMind SA plan." },
     { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" },
   ] }), component: Settings,
 });
