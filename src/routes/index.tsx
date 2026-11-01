@@ -38,7 +38,7 @@ function Landing() {
       <header className="bg-hero px-6 pb-14 pt-12 text-primary-foreground">
         <div className="mx-auto max-w-4xl">
           <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-accent font-display text-xl font-extrabold text-accent-foreground">R</div>
+            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-accent font-display text-xl font-extrabold text-accent-foreground">B</div>
             <span className="font-display text-lg font-bold">BizMind SA</span>
           </div>
           <h1 className="mt-10 max-w-xl font-display text-4xl font-extrabold leading-tight md:text-5xl">Growing Local Enterprises.</h1>
