@@ -1,6 +1,6 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
-import { ArrowLeft, Crown, LogOut, Building2, BarChart3 } from "lucide-react";
+import { ArrowLeft, Crown, LogOut, Building2, BarChart3, LifeBuoy } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useSubscription } from "@/lib/subscriptions";
 import { PLAN_CONFIG } from "@/lib/plans";
