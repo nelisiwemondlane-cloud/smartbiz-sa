@@ -72,6 +72,8 @@
   --color-cta-blue: var(--cta-blue);
   --color-cta-teal: var(--cta-teal);
   --color-cta-foreground: var(--cta-foreground);
+  --color-whatsapp: var(--whatsapp);
+  --color-whatsapp-foreground: var(--whatsapp-foreground);
   --color-gold-light: var(--gold-light);
   --color-gold-mid: var(--gold-mid);
   --color-gold-deep: var(--gold-deep);
@@ -119,6 +121,8 @@
   --cta-teal: oklch(0.7 0.14 178);
   --gradient-cta: linear-gradient(135deg, var(--cta-blue), var(--cta-teal));
   --cta-foreground: oklch(0.99 0.004 95);
+  --whatsapp: oklch(0.66 0.17 152);
+  --whatsapp-foreground: oklch(0.99 0.004 95);
   --secondary: oklch(0.94 0.02 140);
   --secondary-foreground: oklch(0.3 0.06 160);
   --muted: oklch(0.94 0.012 95);
