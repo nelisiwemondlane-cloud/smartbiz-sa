@@ -38,6 +38,7 @@ function Settings() {
     <div className="mt-5 space-y-3">
       <Button asChild variant="outline" className="w-full justify-start"><Link to="/business"><Building2 /> Business details</Link></Button>
       <Button asChild variant="outline" className="w-full justify-start"><Link to="/reports"><BarChart3 /> Performance reports</Link></Button>
+      <Button asChild variant="outline" className="w-full justify-start"><Link to="/support"><LifeBuoy /> Help &amp; Support</Link></Button>
       <Button variant="ghost" className="w-full justify-start text-expense" onClick={async () => {
         try { await qc.cancelQueries(); qc.clear(); const { error } = await supabase.auth.signOut(); if (error) throw error; await navigate({ to: "/auth", replace: true }); }
         catch { toast.error("Could not sign out. Please try again."); }
