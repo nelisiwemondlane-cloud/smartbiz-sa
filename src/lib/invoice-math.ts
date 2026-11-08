@@ -1,21 +1,50 @@
 import { formatZAR, VAT_RATE } from "@/lib/currency";
 
 export type InvoiceLine = { quantity: number | string; unit_price: number | string };
-export type InvoiceTotals = { subtotal: number; vat: number; total: number };
+export type InvoiceTotals = { subtotal: number; discount: number; vat: number; total: number };
 
 function round2(n: number) {
   return Math.round((n + Number.EPSILON) * 100) / 100;
 }
 
-/** Subtotal + 15% VAT + total for a set of invoice lines (prices exclude VAT). */
-export function invoiceTotals(lines: InvoiceLine[]): InvoiceTotals {
+/**
+ * Subtotal, discount, 15% VAT and total for a set of invoice lines (prices exclude VAT).
+ * The Rand discount comes off before VAT and can never exceed the subtotal.
+ */
+export function invoiceTotals(lines: InvoiceLine[], discount: number | string = 0): InvoiceTotals {
   const subtotal = lines.reduce(
     (sum, l) => sum + (Number(l.quantity) || 0) * (Number(l.unit_price) || 0),
     0,
   );
   const sub = round2(subtotal);
-  const vat = round2(sub * VAT_RATE);
-  return { subtotal: sub, vat, total: round2(sub + vat) };
+  const off = round2(Math.min(Math.max(Number(discount) || 0, 0), sub));
+  const net = round2(sub - off);
+  const vat = round2(net * VAT_RATE);
+  return { subtotal: sub, discount: off, vat, total: round2(net + vat) };
+}
+
+/** Next document number, e.g. "QUO-0003" for quotations or "INV-0007" for invoices. */
+export function nextDocumentNumber(existing: string[], prefix: "INV" | "QUO"): string {
+  let max = 0;
+  for (const n of existing) {
+    if (!n?.startsWith(`${prefix}-`)) continue;
+    const m = /(\d+)\s*$/.exec(n);
+    if (m) max = Math.max(max, Number(m[1]));
+  }
+  return `${prefix}-${String(max + 1).padStart(4, "0")}`;
+}
+
+/** An unpaid invoice whose due date has passed. Quotations are never overdue. */
+export function isOverdue(
+  inv: { status: string; due_on: string | null; kind?: string | null },
+  today: string,
+): boolean {
+  return (inv.kind ?? "invoice") === "invoice" && inv.status !== "paid" && !!inv.due_on && inv.due_on < today;
+}
+
+/** Whole days between two yyyy-MM-dd dates (b − a). */
+export function daysBetween(a: string, b: string): number {
+  return Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a}T00:00:00Z`)) / 86_400_000);
 }
 
 /** Next invoice number for a user, e.g. "INV-0007" from ["INV-0006", "INV-0002"]. */
@@ -65,6 +94,7 @@ function formatDate(iso: string | null | undefined): string {
 /** Plain-text invoice summary, ready to paste into WhatsApp or SMS. */
 export function buildInvoiceText(input: {
   number: string;
+  kind?: "invoice" | "quote" | undefined;
   status: string;
   issuedOn: string;
   dueOn?: string | null | undefined;
@@ -77,7 +107,7 @@ export function buildInvoiceText(input: {
   totals: InvoiceTotals;
 }): string {
   const out: string[] = [];
-  out.push(`INVOICE ${input.number}${input.businessName ? ` — ${input.businessName}` : ""}`);
+  out.push(`${input.kind === "quote" ? "QUOTATION" : "INVOICE"} ${input.number}${input.businessName ? ` — ${input.businessName}` : ""}`);
   if (input.businessPhone) out.push(`Tel: ${input.businessPhone}`);
   if (input.vatNumber) out.push(`VAT no: ${input.vatNumber}`);
   out.push("");
@@ -99,9 +129,11 @@ export function buildInvoiceText(input: {
 
   out.push("");
   out.push(`Subtotal: ${formatZAR(input.totals.subtotal)}`);
+  if (input.totals.discount > 0) out.push(`Discount: -${formatZAR(input.totals.discount)}`);
   out.push(`VAT (15%): ${formatZAR(input.totals.vat)}`);
   out.push(`TOTAL: ${formatZAR(input.totals.total)}`);
-  out.push(`Status: ${STATUS_LABEL[input.status] ?? input.status}`);
+  if (input.kind === "quote") out.push("This is a quotation, not a request for payment.");
+  else out.push(`Status: ${STATUS_LABEL[input.status] ?? input.status}`);
   if (input.notes?.trim()) {
     out.push("");
     out.push(input.notes.trim());
