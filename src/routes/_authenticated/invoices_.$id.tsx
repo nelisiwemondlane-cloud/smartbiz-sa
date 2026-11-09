@@ -20,10 +20,9 @@ import {
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { formatZAR } from "@/lib/currency";
-import { buildInvoiceText, invoiceTotals, shareUrl, todayISO } from "@/lib/invoice-math";
+import { buildInvoiceText, invoiceTotals, isOverdue, shareUrl, todayISO } from "@/lib/invoice-math";
 import { createInvoicePdf, deliverInvoicePdf, invoiceWhatsAppUrl } from "@/lib/invoice-export";
 import { businessQuery, customersQuery, invoicesQuery, type InvoiceRow } from "@/lib/invoices";
-import { isOverdue } from "@/lib/invoice-math";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { setInvoiceStatus, type InvoiceStatus } from "@/lib/invoices.functions";
 import { authorizeInvoiceExport } from "@/lib/subscriptions.functions";
