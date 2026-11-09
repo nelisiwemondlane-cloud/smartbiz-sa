@@ -44,6 +44,39 @@ export type Database = {
         }
         Relationships: []
       }
+      customers: {
+        Row: {
+          created_at: string
+          email: string
+          id: string
+          name: string
+          notes: string
+          phone: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          email?: string
+          id?: string
+          name: string
+          notes?: string
+          phone?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          id?: string
+          name?: string
+          notes?: string
+          phone?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       inventory_items: {
         Row: {
           cost_price: number
@@ -126,12 +159,16 @@ export type Database = {
           client_contact: string
           client_name: string
           created_at: string
+          customer_id: string | null
+          discount: number
           due_on: string | null
           id: string
           issued_on: string
+          kind: string
           notes: string
           number: string
           share_token: string
+          source_quote_number: string | null
           status: string
           transaction_id: string | null
           updated_at: string
@@ -141,12 +178,16 @@ export type Database = {
           client_contact?: string
           client_name?: string
           created_at?: string
+          customer_id?: string | null
+          discount?: number
           due_on?: string | null
           id?: string
           issued_on?: string
+          kind?: string
           notes?: string
           number: string
           share_token: string
+          source_quote_number?: string | null
           status?: string
           transaction_id?: string | null
           updated_at?: string
@@ -156,12 +197,16 @@ export type Database = {
           client_contact?: string
           client_name?: string
           created_at?: string
+          customer_id?: string | null
+          discount?: number
           due_on?: string | null
           id?: string
           issued_on?: string
+          kind?: string
           notes?: string
           number?: string
           share_token?: string
+          source_quote_number?: string | null
           status?: string
           transaction_id?: string | null
           updated_at?: string
@@ -169,10 +214,49 @@ export type Database = {
         }
         Relationships: [
           {
+            foreignKeyName: "invoices_customer_id_fkey"
+            columns: ["customer_id"]
+            isOneToOne: false
+            referencedRelation: "customers"
+            referencedColumns: ["id"]
+          },
+          {
             foreignKeyName: "invoices_transaction_id_fkey"
             columns: ["transaction_id"]
             isOneToOne: false
             referencedRelation: "transactions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      reminders: {
+        Row: {
+          id: string
+          invoice_id: string
+          message: string
+          sent_at: string
+          user_id: string
+        }
+        Insert: {
+          id?: string
+          invoice_id: string
+          message: string
+          sent_at?: string
+          user_id?: string
+        }
+        Update: {
+          id?: string
+          invoice_id?: string
+          message?: string
+          sent_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "reminders_invoice_id_fkey"
+            columns: ["invoice_id"]
+            isOneToOne: false
+            referencedRelation: "invoices"
             referencedColumns: ["id"]
           },
         ]
@@ -205,6 +289,7 @@ export type Database = {
         Row: {
           amount: number
           category: string
+          client_ref: string | null
           created_at: string
           description: string
           id: string
@@ -215,6 +300,7 @@ export type Database = {
         Insert: {
           amount: number
           category?: string
+          client_ref?: string | null
           created_at?: string
           description?: string
           id?: string
@@ -225,6 +311,7 @@ export type Database = {
         Update: {
           amount?: number
           category?: string
+          client_ref?: string | null
           created_at?: string
           description?: string
           id?: string
