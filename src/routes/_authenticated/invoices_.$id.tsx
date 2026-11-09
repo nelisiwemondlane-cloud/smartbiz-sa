@@ -14,13 +14,17 @@ import {
   Plus,
   Save,
   Trash2,
+  UserPlus,
+  ArrowRightLeft,
 } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { formatZAR } from "@/lib/currency";
 import { buildInvoiceText, invoiceTotals, shareUrl, todayISO } from "@/lib/invoice-math";
 import { createInvoicePdf, deliverInvoicePdf, invoiceWhatsAppUrl } from "@/lib/invoice-export";
-import { businessQuery, invoicesQuery, type InvoiceRow } from "@/lib/invoices";
+import { businessQuery, customersQuery, invoicesQuery, type InvoiceRow } from "@/lib/invoices";
+import { isOverdue } from "@/lib/invoice-math";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { setInvoiceStatus, type InvoiceStatus } from "@/lib/invoices.functions";
 import { authorizeInvoiceExport } from "@/lib/subscriptions.functions";
 import { useSubscription } from "@/lib/subscriptions";
@@ -105,6 +109,11 @@ function InvoiceEditor({ invoice }: { invoice: InvoiceRow }) {
   const authorizePdf = useServerFn(authorizeInvoiceExport);
   const subscription = useSubscription();
   const { data: business } = useQuery(businessQuery);
+  const { data: customers = [] } = useQuery(customersQuery);
+  const isQuote = invoice.kind === "quote";
+  const docWord = isQuote ? "quotation" : "invoice";
+  const [customerId, setCustomerId] = useState<string | null>(invoice.customer_id ?? null);
+  const [discount, setDiscount] = useState(Number(invoice.discount) ? String(Number(invoice.discount)) : "");
 
   const [clientName, setClientName] = useState(invoice.client_name ?? "");
   const [clientContact, setClientContact] = useState(invoice.client_contact ?? "");
@@ -120,9 +129,10 @@ function InvoiceEditor({ invoice }: { invoice: InvoiceRow }) {
     })),
   );
 
-  const totals = invoiceTotals(lines);
+  const totals = invoiceTotals(lines, discount);
   const invoiceText = buildInvoiceText({
     number: invoice.number,
+    kind: invoice.kind,
     status: invoice.status,
     issuedOn: toISO(issued),
     dueOn: due ? toISO(due) : null,
@@ -154,6 +164,8 @@ function InvoiceEditor({ invoice }: { invoice: InvoiceRow }) {
     notes !== (invoice.notes ?? "") ||
     toISO(issued) !== invoice.issued_on ||
     (due ? toISO(due) : null) !== invoice.due_on ||
+    customerId !== (invoice.customer_id ?? null) ||
+    (Number(discount) || 0) !== (Number(invoice.discount) || 0) ||
     lines.length !== (invoice.invoice_items ?? []).length;
 
   const save = useMutation({
@@ -166,6 +178,8 @@ function InvoiceEditor({ invoice }: { invoice: InvoiceRow }) {
           notes: notes.trim(),
           issued_on: toISO(issued),
           due_on: due ? toISO(due) : null,
+          customer_id: customerId,
+          discount: Math.max(0, Number(discount) || 0),
           updated_at: new Date().toISOString(),
         })
         .eq("id", invoice.id);
@@ -193,7 +207,7 @@ function InvoiceEditor({ invoice }: { invoice: InvoiceRow }) {
       }
     },
     onSuccess: () => {
-      toast.success("Invoice saved");
+      toast.success(isQuote ? "Quotation saved" : "Invoice saved");
       qc.invalidateQueries({ queryKey: ["invoices"] });
     },
     onError: (e: Error) => toast.error(e.message),
@@ -212,6 +226,40 @@ function InvoiceEditor({ invoice }: { invoice: InvoiceRow }) {
       );
       qc.invalidateQueries({ queryKey: ["invoices"] });
       qc.invalidateQueries({ queryKey: ["transactions"] });
+    },
+    onError: (e: Error) => toast.error(e.message),
+  });
+
+  const addCustomer = useMutation({
+    mutationFn: async () => {
+      const { data: c, error } = await supabase
+        .from("customers")
+        .insert({ name: clientName.trim(), phone: clientContact.trim() })
+        .select("id")
+        .single();
+      if (error) throw error;
+      return c.id as string;
+    },
+    onSuccess: (id) => {
+      setCustomerId(id);
+      qc.invalidateQueries({ queryKey: ["customers"] });
+      toast.success("Customer saved — remember to save this " + docWord);
+    },
+    onError: () => toast.error("Couldn't save the customer"),
+  });
+
+  const convert = useMutation({
+    mutationFn: async () => {
+      if (dirty) throw new Error("Save your changes first");
+      const { error } = await supabase
+        .from("invoices")
+        .update({ kind: "invoice", status: "draft", issued_on: todayISO(), updated_at: new Date().toISOString() })
+        .eq("id", invoice.id);
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      toast.success("Quotation turned into an invoice");
+      qc.invalidateQueries({ queryKey: ["invoices"] });
     },
     onError: (e: Error) => toast.error(e.message),
   });
@@ -248,11 +296,40 @@ function InvoiceEditor({ invoice }: { invoice: InvoiceRow }) {
       </Link>
 
       <div className="flex items-center justify-between gap-3">
-        <h1 className="font-display text-2xl font-bold">{invoice.number}</h1>
-        <InvoiceStatusBadge status={invoice.status} />
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">{isQuote ? "Quotation" : "Invoice"}</p>
+          <h1 className="font-display text-2xl font-bold">{invoice.number}</h1>
+          {invoice.source_quote_number && <p className="text-xs text-muted-foreground">From quotation {invoice.source_quote_number}</p>}
+        </div>
+        <div className="flex flex-col items-end gap-1">
+          {!isQuote && <InvoiceStatusBadge status={invoice.status} />}
+          {isOverdue(invoice, todayISO()) && <span className="rounded-full bg-expense/10 px-2 py-0.5 text-[11px] font-semibold text-expense">Overdue</span>}
+        </div>
       </div>
 
       <div className="mt-4 space-y-4 rounded-2xl border border-border bg-card p-4 shadow-card">
+        {customers.length > 0 && (
+          <div className="space-y-1.5">
+            <Label>Saved customer</Label>
+            <Select
+              value={customerId ?? "none"}
+              onValueChange={(v) => {
+                if (v === "none") { setCustomerId(null); return; }
+                const c = customers.find((x) => x.id === v);
+                if (!c) return;
+                setCustomerId(c.id);
+                setClientName(c.name);
+                if (c.phone) setClientContact(c.phone);
+              }}
+            >
+              <SelectTrigger className="h-11"><SelectValue placeholder="Choose a customer" /></SelectTrigger>
+              <SelectContent>
+                <SelectItem value="none">Not linked</SelectItem>
+                {customers.map((c) => <SelectItem key={c.id} value={c.id}>{c.name}</SelectItem>)}
+              </SelectContent>
+            </Select>
+          </div>
+        )}
         <div className="space-y-1.5">
           <Label htmlFor="client">Customer name</Label>
           <Input
@@ -273,6 +350,11 @@ function InvoiceEditor({ invoice }: { invoice: InvoiceRow }) {
             onChange={(e) => setClientContact(e.target.value)}
           />
         </div>
+        {!customerId && clientName.trim() && (
+          <Button type="button" variant="outline" className="w-full" disabled={addCustomer.isPending} onClick={() => addCustomer.mutate()}>
+            <UserPlus /> {addCustomer.isPending ? "Saving…" : `Save ${clientName.trim()} as a customer`}
+          </Button>
+        )}
 
         <div className="grid grid-cols-2 gap-3">
           <div className="space-y-1.5">
@@ -401,13 +483,21 @@ function InvoiceEditor({ invoice }: { invoice: InvoiceRow }) {
           <dt className="text-sm opacity-85">Subtotal</dt>
           <dd className="font-display font-semibold">{formatZAR(totals.subtotal)}</dd>
         </div>
+        <div className="flex items-center justify-between gap-3">
+          <dt className="text-sm opacity-85"><label htmlFor="discount">Discount (R)</label></dt>
+          <dd>
+            <Input id="discount" inputMode="decimal" placeholder="0.00" value={discount}
+              onChange={(e) => setDiscount(e.target.value)}
+              className="h-9 w-28 border-primary-foreground/30 bg-primary-foreground/10 text-right text-primary-foreground placeholder:text-primary-foreground/60" />
+          </dd>
+        </div>
         <div className="flex items-center justify-between">
           <dt className="text-sm opacity-85">VAT (15%)</dt>
           <dd className="font-display font-semibold">{formatZAR(totals.vat)}</dd>
         </div>
         <div className="border-t border-primary-foreground/20 pt-2">
           <div className="flex items-center justify-between">
-            <dt className="text-sm opacity-85">Total due</dt>
+            <dt className="text-sm opacity-85">{isQuote ? "Quoted total" : "Total due"}</dt>
             <dd className="font-display text-2xl font-extrabold">{formatZAR(totals.total)}</dd>
           </div>
         </div>
@@ -431,14 +521,19 @@ function InvoiceEditor({ invoice }: { invoice: InvoiceRow }) {
         disabled={save.isPending}
       >
         <Save />
-        {save.isPending ? "Saving…" : dirty ? "Save changes" : "Save invoice"}
+        {save.isPending ? "Saving…" : dirty ? "Save changes" : `Save ${docWord}`}
       </Button>
 
       <h2 className="mt-6 mb-2 font-display text-sm font-semibold uppercase tracking-wide text-muted-foreground">
         Status
       </h2>
-      <div className="grid grid-cols-3 gap-1 rounded-xl bg-muted p-1">
-        {(["draft", "sent", "paid"] as const).map((s) => (
+      {isQuote && (
+        <Button size="lg" variant="gold" className="mb-3 w-full" disabled={convert.isPending} onClick={() => convert.mutate()}>
+          <ArrowRightLeft /> {convert.isPending ? "Converting…" : "Turn into invoice"}
+        </Button>
+      )}
+      <div className={cn("grid gap-1 rounded-xl bg-muted p-1", isQuote ? "grid-cols-2" : "grid-cols-3")}>
+        {(isQuote ? (["draft", "sent"] as const) : (["draft", "sent", "paid"] as const)).map((s) => (
           <button
             key={s}
             type="button"
@@ -458,8 +553,9 @@ function InvoiceEditor({ invoice }: { invoice: InvoiceRow }) {
         ))}
       </div>
       <p className="mt-2 text-xs text-muted-foreground">
-        Marking an invoice paid adds a matching sale to your Dashboard. Unmarking it removes that
-        sale again.
+        {isQuote
+          ? "A quotation is not counted as money owed. Turn it into an invoice when the customer accepts."
+          : "Marking an invoice paid adds a matching sale to your Dashboard. Unmarking it removes that sale again."}
       </p>
 
       <h2 className="mt-6 mb-2 font-display text-sm font-semibold uppercase tracking-wide text-muted-foreground">
@@ -514,7 +610,7 @@ function InvoiceEditor({ invoice }: { invoice: InvoiceRow }) {
           if (confirm(`Delete ${invoice.number}? This cannot be undone.`)) remove.mutate();
         }}
       >
-        Delete this invoice
+        Delete this {docWord}
       </button>
     </div>
   );
