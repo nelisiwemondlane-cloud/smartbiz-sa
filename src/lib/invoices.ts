@@ -21,6 +21,11 @@ export type InvoiceRow = {
   share_token: string;
   transaction_id: string | null;
   created_at: string;
+  updated_at: string;
+  kind: "invoice" | "quote";
+  discount: number | string;
+  customer_id: string | null;
+  source_quote_number: string | null;
   invoice_items: InvoiceItemRow[];
 };
 
@@ -56,5 +61,34 @@ export const businessQuery = queryOptions({
     const { data, error } = await supabase.from("business_profiles").select("*").maybeSingle();
     if (error) throw error;
     return data as BusinessRow | null;
+  },
+});
+
+export type CustomerRow = {
+  id: string;
+  name: string;
+  phone: string;
+  email: string;
+  notes: string;
+  created_at: string;
+};
+
+export const customersQuery = queryOptions({
+  queryKey: ["customers"],
+  queryFn: async () => {
+    const { data, error } = await supabase.from("customers").select("*").order("name");
+    if (error) throw error;
+    return (data ?? []) as CustomerRow[];
+  },
+});
+
+export type ReminderRow = { id: string; invoice_id: string; message: string; sent_at: string };
+
+export const remindersQuery = queryOptions({
+  queryKey: ["reminders"],
+  queryFn: async () => {
+    const { data, error } = await supabase.from("reminders").select("id, invoice_id, message, sent_at").order("sent_at", { ascending: false });
+    if (error) throw error;
+    return (data ?? []) as ReminderRow[];
   },
 });

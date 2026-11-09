@@ -26,13 +26,16 @@ export const setInvoiceStatus = createServerFn({ method: "POST" })
 
     const { data: invoice, error } = await supabase
       .from("invoices")
-      .select("id, number, client_name, status, transaction_id")
+      .select("id, number, client_name, status, transaction_id, kind, discount")
       .eq("id", data.invoiceId)
       .maybeSingle();
     if (error) throw error;
     if (!invoice) throw new Error("Invoice not found");
 
     const now = new Date().toISOString();
+    if (invoice.kind === "quote" && data.status === "paid") {
+      throw new Error("Convert this quotation to an invoice before marking it paid");
+    }
 
     if (data.status === "paid") {
       if (invoice.transaction_id) {
@@ -50,7 +53,7 @@ export const setInvoiceStatus = createServerFn({ method: "POST" })
         .eq("invoice_id", invoice.id);
       if (itemsError) throw itemsError;
 
-      const { total } = invoiceTotals(items ?? []);
+      const { total } = invoiceTotals(items ?? [], invoice.discount);
       if (total <= 0) throw new Error("Add at least one item before marking this invoice paid");
 
       const label = invoice.client_name ? `${invoice.number} — ${invoice.client_name}` : invoice.number;
