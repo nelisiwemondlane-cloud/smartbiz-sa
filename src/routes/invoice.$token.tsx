@@ -119,10 +119,10 @@ function SharedInvoicePage() {
 
         <div className="flex items-start justify-between gap-3 py-4">
           <div>
-            <p className="font-display text-2xl font-extrabold">INVOICE</p>
+            <p className="font-display text-2xl font-extrabold">{invoice.kind === "quote" ? "QUOTATION" : "INVOICE"}</p>
             <p className="text-sm font-semibold text-muted-foreground">{invoice.number}</p>
           </div>
-          <InvoiceStatusBadge status={invoice.status} />
+          {invoice.kind !== "quote" && <InvoiceStatusBadge status={invoice.status} />}
         </div>
 
         <div className="grid grid-cols-2 gap-3 rounded-xl bg-muted p-3 text-sm">
@@ -177,12 +177,18 @@ function SharedInvoicePage() {
             <dt className="text-muted-foreground">Subtotal</dt>
             <dd className="font-semibold tabular-nums">{formatZAR(totals.subtotal)}</dd>
           </div>
+          {totals.discount > 0 && (
+            <div className="flex justify-between">
+              <dt className="text-muted-foreground">Discount</dt>
+              <dd className="font-semibold tabular-nums">−{formatZAR(totals.discount)}</dd>
+            </div>
+          )}
           <div className="flex justify-between">
             <dt className="text-muted-foreground">VAT (15%)</dt>
             <dd className="font-semibold tabular-nums">{formatZAR(totals.vat)}</dd>
           </div>
           <div className="mt-2 flex items-center justify-between border-t border-border pt-2">
-            <dt className="font-display font-semibold">Total due</dt>
+            <dt className="font-display font-semibold">{invoice.kind === "quote" ? "Quoted total" : "Total due"}</dt>
             <dd className="font-display text-2xl font-extrabold">{formatZAR(totals.total)}</dd>
           </div>
         </dl>
