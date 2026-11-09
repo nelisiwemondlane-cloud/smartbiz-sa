@@ -38,6 +38,8 @@ type SharedBusiness = {
 
 type SharedInvoice = {
   number: string;
+  kind?: "invoice" | "quote";
+  discount?: number;
   status: string;
   issued_on: string;
   due_on: string | null;
@@ -95,7 +97,7 @@ function SharedInvoicePage() {
     );
   }
 
-  const totals = invoiceTotals(invoice.items);
+  const totals = invoiceTotals(invoice.items, invoice.discount ?? 0);
   const business = invoice.business;
 
   return (
