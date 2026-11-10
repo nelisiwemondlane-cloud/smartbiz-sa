@@ -1,7 +1,7 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
-import { TrendingUp, TrendingDown, Wallet, Plus, Minus, LogOut, Settings, BarChart3 } from "lucide-react";
+import { TrendingUp, TrendingDown, Wallet, Plus, Minus, LogOut, Settings, BarChart3, Users, FileClock, Bell, HeartPulse, FilePlus2, ChevronRight } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { transactionsQuery } from "@/lib/transactions";
 import { formatZAR, summarise } from "@/lib/currency";
@@ -10,6 +10,11 @@ import { AddTransactionDialog } from "@/components/AddTransactionDialog";
 import { WelcomeModal } from "@/components/WelcomeModal";
 import { hasSeenWelcome, markWelcomeSeen } from "@/lib/onboarding";
 import { monthlyTrend } from "@/lib/trends";
+import { customersQuery, invoicesQuery } from "@/lib/invoices";
+import { outstandingSummary } from "@/lib/business";
+import { businessHealth } from "@/lib/health";
+import { todayISO } from "@/lib/invoice-math";
+import { useSubscription } from "@/lib/subscriptions";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
   head: () => ({
@@ -89,6 +94,8 @@ function Dashboard() {
           </Button>
         </div>
       </section>
+
+      {!isLoading && !isError && <Insights rows={data} />}
 
       {isError && (
         <div role="alert" className="mx-4 mt-4 rounded-xl border border-expense/40 bg-card p-3 text-sm">
@@ -195,5 +202,103 @@ function Recent({ rows, onAdd }: { rows: Row[]; onAdd: () => void }) {
         </ul>
       )}
     </section>
+  );
+}
+
+function Insights({ rows }: { rows: Row[] }) {
+  const invoices = useQuery(invoicesQuery);
+  const customers = useQuery(customersQuery);
+  const plan = useSubscription();
+  const today = todayISO();
+  const month = today.slice(0, 7);
+  const monthRevenue = rows.filter((r) => r.kind === "sale" && r.occurred_on.startsWith(month)).reduce((s, r) => s + Number(r.amount), 0);
+  const out = outstandingSummary(invoices.data ?? [], today);
+  const health = businessHealth(rows, invoices.data ?? [], today);
+  const drafts = (invoices.data ?? []).filter((d) => d.status === "draft" && (d.kind ?? "invoice") === "invoice").length;
+
+  const notices: { text: string; to: "/reminders" | "/invoices" | "/transactions" | "/customers" }[] = [];
+  if (out.overdueCount) notices.push({ text: `${out.overdueCount} overdue invoice${out.overdueCount === 1 ? "" : "s"} worth ${formatZAR(out.overdueAmount)}`, to: "/reminders" });
+  if (drafts) notices.push({ text: `${drafts} draft invoice${drafts === 1 ? "" : "s"} not sent yet`, to: "/invoices" });
+  const lastSale = rows.find((r) => r.kind === "sale")?.occurred_on;
+  if (rows.length && (!lastSale || lastSale < new Date(Date.now() - 7 * 86_400_000).toISOString().slice(0, 10))) notices.push({ text: "No sales recorded in the last 7 days", to: "/transactions" });
+
+  const actions: { text: string; to: "/reminders" | "/invoices" | "/transactions" | "/customers" }[] = [];
+  if (out.overdueCount) actions.push({ text: "Send payment reminders", to: "/reminders" });
+  if ((customers.data ?? []).length === 0) actions.push({ text: "Save your first customer", to: "/customers" });
+  if (out.count === 0 && (invoices.data ?? []).length === 0) actions.push({ text: "Create your first invoice", to: "/invoices" });
+  actions.push({ text: "Record today's sales and expenses", to: "/transactions" });
+
+  return (
+    <>
+      <section className="mt-3 grid grid-cols-2 gap-3 px-4">
+        <MiniStat icon={<TrendingUp className="h-4 w-4" />} label="Revenue this month" value={formatZAR(monthRevenue)} hint="Cash sales recorded" />
+        <Link to="/invoices"><MiniStat icon={<FileClock className="h-4 w-4" />} label="Unpaid invoices" value={invoices.isPending ? "…" : formatZAR(out.amount)} hint={`${out.count} not paid yet`} /></Link>
+        <Link to="/customers"><MiniStat icon={<Users className="h-4 w-4" />} label="Customers" value={customers.isPending ? "…" : String((customers.data ?? []).length)} hint="Saved customers" /></Link>
+        <Link to="/reports"><MiniStat icon={<BarChart3 className="h-4 w-4" />} label="Reports" value="View" hint="Daily · weekly · monthly" /></Link>
+      </section>
+      <p className="mt-2 px-4 text-xs text-muted-foreground">Sales count money you've received. Unpaid invoices are not included until they're marked paid.</p>
+
+      <section className="mx-4 mt-5 rounded-2xl border border-border bg-card p-4 shadow-card">
+        <div className="flex items-center gap-2"><HeartPulse className="h-5 w-5 text-primary" /><h2 className="font-display font-semibold">Business Health</h2></div>
+        {health.score === null ? (
+          <p className="mt-2 text-sm text-muted-foreground">{health.reason}</p>
+        ) : (
+          <>
+            <div className="mt-3 flex items-end gap-3">
+              <p className="font-display text-4xl font-extrabold">{health.score}<span className="text-base font-semibold text-muted-foreground">/100</span></p>
+              <p className="pb-1 font-semibold text-primary">{health.label}</p>
+            </div>
+            <div className="mt-2 h-2 overflow-hidden rounded-full bg-muted"><div className="h-full rounded-full bg-primary" style={{ width: `${health.score}%` }} /></div>
+            {plan.pro ? (
+              <>
+                <ul className="mt-4 space-y-2">
+                  {health.factors.map((f) => (
+                    <li key={f.key} className="text-sm">
+                      <div className="flex justify-between"><span className="font-medium">{f.label}</span><span className="font-semibold">{f.points}/{f.max}</span></div>
+                      <p className="text-xs text-muted-foreground">{f.note}</p>
+                    </li>
+                  ))}
+                </ul>
+                {health.recommendations.length > 0 && (
+                  <div className="mt-4 rounded-xl bg-secondary p-3">
+                    <p className="text-xs font-semibold uppercase tracking-wide">What to do next</p>
+                    <ul className="mt-1 list-disc space-y-1 pl-4 text-sm">{health.recommendations.map((r) => <li key={r}>{r}</li>)}</ul>
+                  </div>
+                )}
+              </>
+            ) : (
+              <Link to="/upgrade" className="mt-3 block text-sm font-semibold text-primary">See the full breakdown and tips with Pro</Link>
+            )}
+          </>
+        )}
+        <p className="mt-3 text-[11px] text-muted-foreground">A guide based only on what you've recorded in BizMind — not a guarantee or financial advice.</p>
+      </section>
+
+      {notices.length > 0 && (
+        <section className="mx-4 mt-5 rounded-2xl border border-expense/30 bg-card p-4 shadow-card">
+          <div className="flex items-center gap-2"><Bell className="h-4 w-4 text-expense" /><h2 className="font-display text-sm font-semibold">Needs your attention</h2></div>
+          <ul className="mt-2 space-y-1">{notices.map((n) => <li key={n.text}><Link to={n.to} className="flex items-center justify-between py-1 text-sm">{n.text}<ChevronRight className="h-4 w-4 text-muted-foreground" /></Link></li>)}</ul>
+        </section>
+      )}
+
+      <section className="mx-4 mt-5">
+        <h2 className="mb-2 font-display text-sm font-semibold uppercase tracking-wide text-muted-foreground">Next steps</h2>
+        <ul className="divide-y divide-border rounded-2xl border border-border bg-card">
+          {actions.slice(0, 3).map((a) => (
+            <li key={a.text}><Link to={a.to} className="flex items-center gap-3 px-4 py-3 text-sm font-medium"><FilePlus2 className="h-4 w-4 text-primary" />{a.text}<ChevronRight className="ml-auto h-4 w-4 text-muted-foreground" /></Link></li>
+          ))}
+        </ul>
+      </section>
+    </>
+  );
+}
+
+function MiniStat({ icon, label, value, hint }: { icon: React.ReactNode; label: string; value: string; hint: string }) {
+  return (
+    <div className="h-full rounded-2xl border border-border bg-card p-3 shadow-card">
+      <div className="flex items-center gap-1.5 text-xs text-muted-foreground">{icon}{label}</div>
+      <p className="mt-1 truncate font-display text-lg font-bold">{value}</p>
+      <p className="truncate text-[11px] text-muted-foreground">{hint}</p>
+    </div>
   );
 }
