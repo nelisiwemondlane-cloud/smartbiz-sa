@@ -1,6 +1,6 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
-import { ArrowLeft, Crown, LogOut, Building2, BarChart3, LifeBuoy } from "lucide-react";
+import { ArrowLeft, Crown, LogOut, Building2, BarChart3, Users, BellRing, LifeBuoy } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useSubscription } from "@/lib/subscriptions";
 import { PLAN_CONFIG } from "@/lib/plans";
@@ -37,6 +37,8 @@ function Settings() {
     </section>
     <div className="mt-5 space-y-3">
       <Button asChild variant="outline" className="w-full justify-start"><Link to="/business"><Building2 /> Business details</Link></Button>
+      <Button asChild variant="outline" className="w-full justify-start"><Link to="/customers"><Users /> Customers</Link></Button>
+      <Button asChild variant="outline" className="w-full justify-start"><Link to="/reminders"><BellRing /> Payment reminders</Link></Button>
       <Button asChild variant="outline" className="w-full justify-start"><Link to="/reports"><BarChart3 /> Performance reports</Link></Button>
       <Button asChild variant="outline" className="w-full justify-start"><Link to="/support"><LifeBuoy /> Help &amp; Support</Link></Button>
       <Button variant="ghost" className="w-full justify-start text-expense" onClick={async () => {

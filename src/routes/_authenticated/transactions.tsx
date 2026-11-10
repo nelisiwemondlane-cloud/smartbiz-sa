@@ -48,6 +48,7 @@ function Transactions() {
   const [description, setDescription] = useState("");
   const [date, setDate] = useState<Date>(new Date());
 
+  const [submitRef, setSubmitRef] = useState(() => crypto.randomUUID());
   const add = useMutation({
     mutationFn: async () => {
       const value = Number(amount.replace(/\s/g, "").replace(",", "."));
@@ -58,11 +59,14 @@ function Transactions() {
         category,
         description: description.trim(),
         occurred_on: toISO(date),
+        client_ref: submitRef,
       });
-      if (error) throw error;
+      // Same submission already saved (double tap / retry): treat as done, never save twice.
+      if (error && error.code !== "23505") throw error;
     },
     onSuccess: () => {
       toast.success(kind === "sale" ? "Sale added" : "Expense added");
+      setSubmitRef(crypto.randomUUID());
       qc.invalidateQueries({ queryKey: ["transactions"] });
       setAmount("");
       setDescription("");

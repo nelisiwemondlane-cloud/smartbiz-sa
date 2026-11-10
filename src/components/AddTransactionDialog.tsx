@@ -23,17 +23,20 @@ export function AddTransactionDialog({
   const [description, setDescription] = useState("");
   const [date, setDate] = useState(() => new Date().toISOString().slice(0, 10));
 
+  const [submitRef, setSubmitRef] = useState(() => crypto.randomUUID());
   const mutation = useMutation({
     mutationFn: async () => {
       const value = Number(amount.replace(",", "."));
       if (!Number.isFinite(value) || value <= 0) throw new Error("Enter an amount above R0");
       const { error } = await supabase
         .from("transactions")
-        .insert({ kind, amount: value, description: description.trim(), occurred_on: date });
-      if (error) throw error;
+        .insert({ kind, amount: value, description: description.trim(), occurred_on: date, client_ref: submitRef });
+      // Same submission already saved (double tap / retry): treat as done, never save twice.
+      if (error && error.code !== "23505") throw error;
     },
     onSuccess: () => {
       toast.success(kind === "sale" ? "Sale added" : "Expense added");
+      setSubmitRef(crypto.randomUUID());
       qc.invalidateQueries({ queryKey: ["transactions"] });
       setAmount("");
       setDescription("");
