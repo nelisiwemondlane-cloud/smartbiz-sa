@@ -4,6 +4,7 @@ import { BarChart3, FileText, Package, Calculator, Wallet, ShieldCheck } from "l
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { PLAN_CONFIG } from "@/lib/plans";
+import { BrandLogo } from "@/components/BrandLogo";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -38,7 +39,7 @@ function Landing() {
       <header className="bg-hero px-6 pb-14 pt-12 text-primary-foreground">
         <div className="mx-auto max-w-4xl">
           <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-accent font-display text-xl font-extrabold text-accent-foreground">B</div>
+            <BrandLogo className="w-40" />
             <span className="font-display text-lg font-bold">BizMind SA</span>
           </div>
           <h1 className="mt-10 max-w-xl font-display text-4xl font-extrabold leading-tight md:text-5xl">Growing Local Enterprises.</h1>
