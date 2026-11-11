@@ -14,7 +14,7 @@ export const Route = createFileRoute("/_authenticated")({
 
 function AppLayout() {
   return (
-    <div className="mx-auto min-h-screen max-w-md bg-background pb-28">
+    <div className="mx-auto min-h-screen max-w-md bg-background pb-36">
       <Outlet />
       <BottomNav />
     </div>

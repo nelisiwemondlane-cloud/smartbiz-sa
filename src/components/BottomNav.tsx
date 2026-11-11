@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { LayoutDashboard, ArrowLeftRight, Calculator, Package, FileText } from "lucide-react";
+import { BrandLogo } from "@/components/BrandLogo";
 
 const tabs = [
   { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
@@ -11,7 +12,8 @@ const tabs = [
 
 export function BottomNav() {
   return (
-    <nav className="fixed inset-x-0 bottom-0 z-40 mx-auto max-w-md px-3 pb-3">
+    <nav aria-label="Main navigation" className="fixed inset-x-0 bottom-0 z-40 mx-auto max-w-md bg-background/95 px-3 pb-3 pt-1 backdrop-blur">
+      <BrandLogo className="mx-auto mb-1 w-20" />
       <ul className="grid grid-cols-5 rounded-2xl border border-border bg-card/95 p-1.5 shadow-nav backdrop-blur">
         {tabs.map(({ to, label, icon: Icon }) => (
           <li key={to}>

@@ -1,6 +1,7 @@
 # Roadmap
 
 ## Now
+- [x] Add the uploaded official logo to the main header, Dashboard, login/registration and navigation; verify phone and desktop display.
 - [x] Secure Free/Pro subscriptions and configurable R89 monthly / R900 yearly prices.
 - [x] Brand refresh: forest green/gold/ivory, tagline, public home page, password recovery, Dashboard trend + recent activity.
 - [x] Upgrade page, account subscription details and safe configurable Paystack checkout placeholder.
