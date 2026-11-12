@@ -5,6 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { PLAN_CONFIG } from "@/lib/plans";
 import { BrandLogo } from "@/components/BrandLogo";
+import { BrandSymbol } from "@/components/BrandSymbol";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -39,7 +40,7 @@ function Landing() {
       <header className="bg-hero px-6 pb-14 pt-12 text-primary-foreground">
         <div className="mx-auto max-w-4xl">
           <div className="flex items-center gap-3">
-            <BrandLogo className="w-40" />
+            <BrandSymbol className="h-12 w-auto" />
             <span className="font-display text-lg font-bold">BizMind SA</span>
           </div>
           <h1 className="mt-10 max-w-xl font-display text-4xl font-extrabold leading-tight md:text-5xl">Growing Local Enterprises.</h1>
