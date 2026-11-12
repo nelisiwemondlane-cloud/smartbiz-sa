@@ -5,7 +5,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { BrandLogo } from "@/components/BrandLogo";
+import { BrandSymbol } from "@/components/BrandSymbol";
 
 export const Route = createFileRoute("/auth")({
   validateSearch: (s: Record<string, unknown>): { mode?: "signup" } => (s["mode"] === "signup" ? { mode: "signup" } : {}),
@@ -65,7 +65,7 @@ function AuthPage() {
   return (
     <div className="mx-auto flex min-h-screen max-w-md flex-col">
       <div className="bg-hero rounded-b-[2rem] px-6 pb-12 pt-16 text-primary-foreground">
-        <BrandLogo className="mb-6 w-44" />
+        <BrandSymbol className="mb-5 h-20 w-auto" />
         <h1 className="font-display text-3xl font-bold">BizMind SA</h1>
         <p className="mt-2 opacity-85">Growing Local Enterprises.</p>
       </div>

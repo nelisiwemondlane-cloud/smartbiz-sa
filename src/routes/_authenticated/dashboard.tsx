@@ -15,7 +15,7 @@ import { outstandingSummary } from "@/lib/business";
 import { businessHealth } from "@/lib/health";
 import { todayISO } from "@/lib/invoice-math";
 import { useSubscription } from "@/lib/subscriptions";
-import { BrandLogo } from "@/components/BrandLogo";
+import { BrandSymbol } from "@/components/BrandSymbol";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
   head: () => ({
@@ -61,7 +61,7 @@ function Dashboard() {
       <header className="bg-hero rounded-b-[2rem] px-5 pb-8 pt-10 text-primary-foreground">
         <div className="flex items-center justify-between">
           <div>
-            <BrandLogo className="mb-3 w-40" />
+            <BrandSymbol className="mb-3 h-14 w-auto" />
             <p className="text-sm opacity-80">Sawubona 👋 · Growing Local Enterprises.</p>
             <h1 className="font-display text-2xl font-bold">BizMind SA</h1>
             <p className="mt-0.5 max-w-[14rem] truncate text-xs opacity-70">{user.email}</p>
