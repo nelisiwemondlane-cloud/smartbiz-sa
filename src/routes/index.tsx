@@ -74,7 +74,7 @@ function Landing() {
         </div>
       </main>
       <footer className="pb-8 text-center text-xs text-muted-foreground">
-        <BrandLogo className="mx-auto mb-2 w-28" />
+        <BrandLogo onLight className="mx-auto mb-2 w-40" />
         © BizMind SA · Growing Local Enterprises.
       </footer>
     </div>
