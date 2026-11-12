@@ -13,7 +13,7 @@ const tabs = [
 export function BottomNav() {
   return (
     <nav aria-label="Main navigation" className="fixed inset-x-0 bottom-0 z-40 mx-auto max-w-md bg-background/95 px-3 pb-3 pt-1 backdrop-blur">
-      <BrandSymbol className="mx-auto mb-1 h-9 w-auto" />
+      <BrandSymbol className="relative z-10 mx-auto mb-1 h-9 w-auto" />
       <ul className="grid grid-cols-5 rounded-2xl border border-border bg-card/95 p-1.5 shadow-nav backdrop-blur">
         {tabs.map(({ to, label, icon: Icon }) => (
           <li key={to}>
