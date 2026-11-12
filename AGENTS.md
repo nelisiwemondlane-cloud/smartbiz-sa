@@ -10,7 +10,7 @@
 <!-- LOVABLE:END -->
 
 ## Rules
-- Render the official uploaded logo through the shared BrandLogo component and CDN asset pointer, preserving proportions, so every placement uses the same artwork.
+- Render the official uploaded logo through the shared BrandLogo component and CDN asset pointer, preserving proportions, so every placement uses the same artwork. Use BrandSymbol where only the symbol is wanted, and BrandLogo's onLight variant on light surfaces; never crop or redraw the artwork to make a variant.
 - Subscription entitlements are verified by authenticated server functions; inventory mutations also require Pro through restrictive RLS, while all owner record reads stay available. Only trusted payment verification or privileged administration writes subscriptions; checkout redirects never activate plans.
 - Keep plan prices and HTTPS checkout links in the client-safe plan configuration; empty links fail safely without pretending payment succeeded. Subscription access expires at the verified period end and requires active status.
 - Authorize invoice PDF preparation on the server, generate the prepared PDF in the browser, and expose public print only through a token-scoped entitlement lookup; browser-native copying/printing of readable records cannot be prevented.
