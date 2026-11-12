@@ -73,7 +73,10 @@ function Landing() {
           <p className="mt-2 font-display text-2xl font-bold">{PLAN_CONFIG.pro.name} · R{PLAN_CONFIG.pro.monthlyPrice}/month</p>
         </div>
       </main>
-      <footer className="pb-8 text-center text-xs text-muted-foreground">© BizMind SA · Growing Local Enterprises.</footer>
+      <footer className="pb-8 text-center text-xs text-muted-foreground">
+        <BrandLogo className="mx-auto mb-2 w-28" />
+        © BizMind SA · Growing Local Enterprises.
+      </footer>
     </div>
   );
 }
