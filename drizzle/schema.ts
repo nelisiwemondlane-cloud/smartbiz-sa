@@ -1,3 +1,13 @@
+import { pgTable, uuid, text, decimal, timestamp, foreignKey } from 'drizzle-orm/pg-core';
+
+export const invoices = pgTable('invoices', {
+  id: uuid('id').defaultRandom().primaryKey(),
+  organizationId: uuid('organization_id').references(() => organizations.id).notNull(),
+  customerName: text('customer_name').notNull(),
+  amount: decimal('amount', { precision: 12, scale: 2 }).notNull(),
+  status: text('status').default('draft').notNull(),
+  createdAt: timestamp('created_at').defaultNow().notNull(),
+});
 import { pgTable, uuid, text, timestamp, foreignKey } from 'drizzle-orm/pg-core';
 
 export const profiles = pgTable('profiles', {
