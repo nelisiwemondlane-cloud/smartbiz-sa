@@ -1,3 +1,5 @@
+
+import MarketingAssistant from  @components/
 import { getInvoiceSummary } from '../../lib/queries';
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -97,7 +99,7 @@ function Dashboard() {
           </Button>
         </div>
       </section>
-
+   <MarketingAssistant />
       {!isLoading && !isError && <Insights rows={data} />}
 
       {isError && (
