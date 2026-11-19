@@ -43,6 +43,13 @@
       "when": 1794194907999,
       "tag": "0005_customers_quotes_reminders",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1795094247255,
+      "tag": "0006_special_hammerhead",
+      "breakpoints": true
     }
   ]
 }
