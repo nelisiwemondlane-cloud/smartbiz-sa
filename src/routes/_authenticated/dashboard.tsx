@@ -1,4 +1,3 @@
-
 import MarketingAssistant from  @components/
 import { getInvoiceSummary } from '../../lib/queries';
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
