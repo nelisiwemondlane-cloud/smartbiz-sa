@@ -1,6 +1,7 @@
 # Roadmap
 
 ## Now
+- [ ] Complete Marketing Assistant as a Pro-only workspace: dashboard, AI generator, ad creator, calendar, strategy and performance; preserve existing app flows and test the feature.
 - [x] Add the uploaded official logo to the main header, Dashboard, login/registration and navigation; verify phone and desktop display.
 - [x] Correct logo usage: standalone symbol on sign-in, registration, Dashboard, home header and bottom tabs; full logo with name and tagline in the footer.
 - [x] Secure Free/Pro subscriptions and configurable R89 monthly / R900 yearly prices.
