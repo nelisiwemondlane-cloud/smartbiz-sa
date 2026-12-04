@@ -1,8 +1,8 @@
 import { GatewayError, PaymentRequiredError, PermissionDeniedError, RequestRejectedError, streamResponse } from "@lovable.dev/ai-gateway";
 import { createServerFn } from "@tanstack/react-start";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-import { isPro, type Subscription } from "@/lib/plans";
-import { marketingGenerationSchema } from "@/lib/marketing";
+import { marketingAccessAllowed, marketingGenerationSchema } from "@/lib/marketing";
+import type { Subscription } from "@/lib/plans";
 
 export const generateMarketingCopy = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
@@ -14,7 +14,7 @@ export const generateMarketingCopy = createServerFn({ method: "POST" })
       .eq("user_id", context.userId)
       .maybeSingle();
     if (subscriptionError) throw new Error("Your Pro access could not be checked. Please try again.");
-    if (!isPro(subscription as Subscription | null)) {
+    if (!marketingAccessAllowed(subscription as Subscription | null)) {
       throw new Error("An active BizMind Pro subscription is required to generate marketing content.");
     }
 

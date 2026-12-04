@@ -22,3 +22,4 @@
 - Public invoice views are read through a security-definer lookup keyed on an unguessable share token; never widen a policy to let anonymous users select invoices.
 - Keep money maths (pricing, invoice totals, stock value) in plain `src/lib/*.ts` modules with no database client import, so server functions, components and tests all share one calculation.
 - Keep the onboarding welcome dismissal in browser storage keyed by account id, never a database column, so a blocked or failed write shows the popup again instead of hiding the dashboard.
+- Keep Marketing Assistant under the authenticated route tree; verify Pro server-side before AI calls and scope any local drafts by account until durable storage is safe, preserving existing customer records.

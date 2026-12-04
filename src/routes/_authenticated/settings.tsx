@@ -1,6 +1,6 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
-import { ArrowLeft, Crown, LogOut, Building2, BarChart3, Users, BellRing, LifeBuoy } from "lucide-react";
+import { ArrowLeft, Crown, LogOut, Building2, BarChart3, Users, BellRing, LifeBuoy, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useSubscription } from "@/lib/subscriptions";
 import { PLAN_CONFIG } from "@/lib/plans";
@@ -40,6 +40,7 @@ function Settings() {
       <Button asChild variant="outline" className="w-full justify-start"><Link to="/customers"><Users /> Customers</Link></Button>
       <Button asChild variant="outline" className="w-full justify-start"><Link to="/reminders"><BellRing /> Payment reminders</Link></Button>
       <Button asChild variant="outline" className="w-full justify-start"><Link to="/reports"><BarChart3 /> Performance reports</Link></Button>
+      <Button asChild variant="outline" className="w-full justify-start"><Link to="/marketing"><Sparkles /> Marketing Assistant · Pro</Link></Button>
       <Button asChild variant="outline" className="w-full justify-start"><Link to="/support"><LifeBuoy /> Help &amp; Support</Link></Button>
       <Button variant="ghost" className="w-full justify-start text-expense" onClick={async () => {
         try { await qc.cancelQueries(); qc.clear(); const { error } = await supabase.auth.signOut(); if (error) throw error; await navigate({ to: "/auth", replace: true }); }
