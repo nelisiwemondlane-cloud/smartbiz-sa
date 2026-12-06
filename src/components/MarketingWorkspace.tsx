@@ -1,9 +1,10 @@
-import { useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
+import { Link } from "@tanstack/react-router";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { format } from "date-fns";
 import {
-  ArrowLeft, BarChart3, CalendarDays, Check, Clipboard, ClipboardCheck,
+  ArrowLeft, BarChart3, CalendarDays, Check, Clipboard, LoaderCircle,
   FileText, Megaphone, Plus, Rocket, Send, Sparkles, Target, Trash2,
 } from "lucide-react";
 import { toast } from "sonner";
@@ -91,13 +92,10 @@ export function MarketingWorkspace({ userId }: { userId: string }) {
     },
   });
 
-  useState(() => {
-    if (!ready && typeof window !== "undefined") {
-      const stored = readMarketingAssets(window.localStorage, userId);
-      setAssets(stored);
-      setReady(true);
-    }
-  });
+  useEffect(() => {
+    setAssets(readMarketingAssets(window.localStorage, userId));
+    setReady(true);
+  }, [userId]);
 
   function persist(assetList: MarketingAsset[]) {
     if (!ready) return;
@@ -133,7 +131,7 @@ export function MarketingWorkspace({ userId }: { userId: string }) {
 
   return (
     <main className="px-4 pb-8 pt-8">
-      <Button asChild variant="ghost" className="mb-4"><a href="/dashboard"><ArrowLeft /> Dashboard</a></Button>
+      <Button asChild variant="ghost" className="mb-4"><Link to="/dashboard"><ArrowLeft /> Dashboard</Link></Button>
       <div className="flex items-start gap-3">
         <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-secondary text-primary"><Sparkles className="h-5 w-5" /></div>
         <div className="min-w-0">
@@ -242,7 +240,7 @@ function GenerationPanel({ mode, products, onSave }: { mode: "content" | "ads"; 
   async function copyResult() {
     try {
       await navigator.clipboard.writeText(result);
-      toast.success("Copy copied");
+      toast.success("Marketing copy copied");
     } catch {
       toast.error("Could not copy this text on your device.");
     }
@@ -302,7 +300,7 @@ function GenerationPanel({ mode, products, onSave }: { mode: "content" | "ads"; 
       </div>
 
       <Button type="submit" size="lg" className="w-full" disabled={mutation.isPending}>
-        {mutation.isPending ? <><span className="motion-safe:animate-spin">◌</span> Writing…</> : <><Sparkles /> Generate copy</>}
+        {mutation.isPending ? <><LoaderCircle className="motion-safe:animate-spin" /> Writing…</> : <><Sparkles /> Generate copy</>}
       </Button>
     </form>
 
@@ -503,7 +501,7 @@ function PerformancePanel({ assets, report, transactionsPending, onSave, onDelet
   </div>;
 }
 
-function Field({ label, id, children }: { label: string; id: string; children: React.ReactNode }) {
+function Field({ label, id, children }: { label: string; id: string; children: ReactNode }) {
   return <div className="min-w-0 space-y-1.5"><Label htmlFor={id}>{label}</Label>{children}</div>;
 }
 
