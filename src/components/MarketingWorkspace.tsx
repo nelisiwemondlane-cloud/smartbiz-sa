@@ -30,11 +30,8 @@ import {
   writeMarketingAssets,
   type MarketingArea,
   type MarketingAsset,
-  type MarketingFormat,
   type MarketingGenerationInput,
-  type MarketingLanguage,
   type MarketingPlatform,
-  type MarketingTone,
 } from "@/lib/marketing";
 import { generateMarketingCopy } from "@/lib/marketing.functions";
 import { supabase } from "@/integrations/supabase/client";
@@ -129,6 +126,8 @@ export function MarketingWorkspace({ userId }: { userId: string }) {
   const month = format(new Date(), "yyyy-MM");
   const salesReport = rangeReport(transactions.data ?? [], `${month}-01`, `${month}-31`);
 
+  if (!ready) return <main className="px-4 pb-8 pt-8"><p className="text-sm text-muted-foreground">Loading your marketing records…</p></main>;
+
   return (
     <main className="px-4 pb-8 pt-8">
       <Button asChild variant="ghost" className="mb-4"><Link to="/dashboard"><ArrowLeft /> Dashboard</Link></Button>
@@ -198,7 +197,6 @@ export function MarketingWorkspace({ userId }: { userId: string }) {
         </TabsContent>
       </Tabs>
 
-      {!ready && <p className="mt-4 text-sm text-muted-foreground">Loading your marketing records…</p>}
     </main>
   );
 }
@@ -486,13 +484,13 @@ function PerformancePanel({ assets, report, transactionsPending, onSave, onDelet
             <Button type="button" variant="ghost" size="icon" aria-label={`Delete ${asset.title}`} onClick={() => onDelete(asset.id)}><Trash2 /></Button>
           </div>
           <dl className="mt-3 grid grid-cols-2 gap-x-3 gap-y-2 text-sm">
-            <SummaryLine label="Spend" value={formatZAR(numberOrZero(String(asset.details.spend ?? 0)))} />
-            <SummaryLine label="Reach" value={formatCount(asset.details.reach)} />
-            <SummaryLine label="Clicks" value={formatCount(asset.details.clicks)} />
-            <SummaryLine label="Inquiries" value={formatCount(asset.details.inquiries)} />
+            <SummaryLine label="Spend" value={formatZAR(numberOrZero(String(asset.details["spend"] ?? 0)))} />
+            <SummaryLine label="Reach" value={formatCount(asset.details["reach"])} />
+            <SummaryLine label="Clicks" value={formatCount(asset.details["clicks"])} />
+            <SummaryLine label="Inquiries" value={formatCount(asset.details["inquiries"])} />
             <SummaryLine label="Cost per inquiry" value={metrics.costPerInquiry === null ? "—" : formatZAR(metrics.costPerInquiry)} />
             <SummaryLine label="Click-through rate" value={metrics.clickThroughRate === null ? "—" : `${metrics.clickThroughRate.toFixed(1)}%`} />
-            <SummaryLine label="Attributed sales" value={formatZAR(numberOrZero(String(asset.details.attributedSales ?? 0)))} />
+            <SummaryLine label="Attributed sales" value={formatZAR(numberOrZero(String(asset.details["attributedSales"] ?? 0)))} />
             <SummaryLine label="Return on ad spend" value={metrics.returnOnAdSpend === null ? "—" : `${metrics.returnOnAdSpend.toFixed(2)}×`} />
           </dl>
         </li>;

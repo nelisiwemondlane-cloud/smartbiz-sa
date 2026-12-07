@@ -55,11 +55,11 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 function isMarketingAsset(value: unknown): value is MarketingAsset {
   if (!isRecord(value)) return false;
   const areas: readonly string[] = ["content", "calendar", "strategy", "campaign"];
-  return typeof value.id === "string" && areas.includes(String(value.area)) &&
-    typeof value.title === "string" && typeof value.body === "string" &&
-    typeof value.platform === "string" &&
-    (value.scheduledFor === null || typeof value.scheduledFor === "string") &&
-    typeof value.createdAt === "string" && isRecord(value.details);
+  return typeof value["id"] === "string" && areas.includes(String(value["area"])) &&
+    typeof value["title"] === "string" && typeof value["body"] === "string" &&
+    typeof value["platform"] === "string" &&
+    (value["scheduledFor"] === null || typeof value["scheduledFor"] === "string") &&
+    typeof value["createdAt"] === "string" && isRecord(value["details"]);
 }
 
 export function readMarketingAssets(storage: Pick<Storage, "getItem">, userId: string): MarketingAsset[] {
